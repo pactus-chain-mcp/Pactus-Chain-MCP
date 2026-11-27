@@ -1,0 +1,25 @@
+{
+  "name": "11-block-3-v0",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.blockchain.get_block",
+    "params": {
+      "height": 3,
+      "verbosity": 0
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "height": 3,
+        "hash": "92954c295a03aa4f4a23c7c98bb481a63521e4898c5320d583cb736204ee233a",
+        "data": "050aa8f16add0d317e3536f74b069582352c24bef568055bfa3983a7027aaedf396843d7102fcabe0f0aade7e8813d784e051547d3bce0cb5bd804c73b5a8fb9eeb9fff0aaa9c4675d5d990759295ad0cf22e7c9e544771136272a15ce6099afd9a806dd98f5f4dd297bc6bbc962f00e4b9b715c6d01bf061d98bcfe6145ffdea6919d8b9193f6a2291702000000000004000102030103b4e44f95414c0184a909d43b3e41d0d1491f7e3ec39113834781e0f003f6b8e2a86aca3cafe2632fe4b9a4847e193257010201030000000000060002022e7044f25b078dafbdba0958e595f360f291b7cb80c6868f01036a166009ad0d0ec216a7d3a7bfac1ea8bcc1b6b480cee4cd02"
+      }
+    }
+  },
+  "note": ""
+}

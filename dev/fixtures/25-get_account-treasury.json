@@ -1,0 +1,27 @@
+{
+  "name": "25-get_account-treasury",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.blockchain.get_account",
+    "params": {
+      "address": "000000000000000000000000000000000000000000"
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "account": {
+          "hash": "0906c73e0b2173fcedaf0f2ca6edee55c352b1c88852699e8dd1eb88cc488afb",
+          "data": "0000000000d2728c079b4a00",
+          "balance": 20999605000000000,
+          "address": "000000000000000000000000000000000000000000"
+        }
+      }
+    }
+  },
+  "note": "treasury = the 42-zero string (crypto/address.go treasuryAddressString)"
+}

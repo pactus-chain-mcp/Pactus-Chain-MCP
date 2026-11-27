@@ -1,0 +1,22 @@
+{
+  "name": "32-check_transaction-unsigned",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.transaction.check_transaction",
+    "params": {
+      "raw_transaction": "02018b01000080ade204197061637475732d6d63702d70726f62652d756e7369676e656401036a166009ad0d0ec216a7d3a7bfac1ea8bcc1b6b40396a882c41ef85a07c75a6416a57fcce95aad4a3f8094ebdc03"
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "is_valid": true
+      }
+    }
+  },
+  "note": "unsigned raw: validity + error text"
+}

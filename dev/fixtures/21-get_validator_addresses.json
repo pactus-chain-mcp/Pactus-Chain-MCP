@@ -1,0 +1,25 @@
+{
+  "name": "21-get_validator_addresses",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.blockchain.get_validator_addresses",
+    "params": {}
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "addresses": [
+          "tpc1pjv83q7nwp506mxnzjg73gennxtwggpjse5z37k",
+          "tpc1phurpmx9ules5tl7756gemzu3j0m2y2ghpdpkpd",
+          "tpc1p7en3wmz2ak4zfhq97gtm43glkshwe85evs9nrn",
+          "tpc1plz9mhdvxyfv8agf5dj43re9m3meyee5q52wzmv"
+        ]
+      }
+    }
+  },
+  "note": ""
+}

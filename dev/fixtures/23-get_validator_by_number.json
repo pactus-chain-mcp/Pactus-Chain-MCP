@@ -1,0 +1,30 @@
+{
+  "name": "23-get_validator_by_number",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.blockchain.get_validator_by_number",
+    "params": {
+      "number": 1
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "validator": {
+          "hash": "f326df5e314adafa84750cb0dbf54a0c539acd85021807d7f517d46d1dc2dc91",
+          "data": "a971f634ac301e8fbd50079bcefe6e2e67ae5bfbb1e87c19c79881e76cb4fc1a4df0055bca310a4608947365c1b118b604da6e2b13acae1fe6a9d7ccd71427ed2c7cc1f1039fca1330c1101ca9beb5b19ba4b21e686988c0c29711e167a8210d010000000000000000000000000000000000000000000000",
+          "public_key": "tpublic1p49clvd9vxq0gl02sq7dualnw9en6uklmk858cxw8nzq7wm95lsdymuq9t09rzzjxpz28xewpkyvtvpx6dc438t9wrln2n47v6u2z0mfv0nqlzqulegfnpsgsrj5madd3nwjty8ngdxyvps5hz8sk02ppp5ucl97e",
+          "number": 1,
+          "address": "tpc1p7en3wmz2ak4zfhq97gtm43glkshwe85evs9nrn",
+          "availability_score": 0.9873096446700508,
+          "protocol_version": 5
+        }
+      }
+    }
+  },
+  "note": ""
+}

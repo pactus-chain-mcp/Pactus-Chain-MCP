@@ -1,0 +1,28 @@
+{
+  "name": "24-get_account-sender",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.blockchain.get_account",
+    "params": {
+      "address": "tpc1rdgtxqzddp58vy9486wnmltq74z7vrd4583le4q"
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "account": {
+          "hash": "2275d7da96c78c5d950b16e7ec5f7fb988656c9f1c9d46c11a82fd817b212cec",
+          "data": "0100000000df838228010000",
+          "number": 1,
+          "balance": 1273500000000,
+          "address": "tpc1rdgtxqzddp58vy9486wnmltq74z7vrd4583le4q"
+        }
+      }
+    }
+  },
+  "note": ""
+}

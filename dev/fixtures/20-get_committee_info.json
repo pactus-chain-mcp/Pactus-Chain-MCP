@@ -1,0 +1,58 @@
+{
+  "name": "20-get_committee_info",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.blockchain.get_committee_info",
+    "params": {}
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "committee_size": 4,
+        "committee_power": 4,
+        "total_power": 4,
+        "validators": [
+          {
+            "hash": "3375ee610d4271e855adfab0c6c23835a54a95ac48673166f04d97b5bdee50e9",
+            "data": "a49445afdeb9acdeec26dd7e20fc89f9869703b7cb4c553d9a5a9ef5ab2a0509698b9ffb9e3836ecf98bbf1d9c013d510c29eaea3aec7c447900fbe0e174359ddcc50200292185d4ee63d1ede9b56eb93fec7a364acffb9ddcc23b0f69fc5bd7000000000000000000000000000000000000000000000000",
+            "public_key": "tpublic1p5j2ytt77hxkdampxm4lzplyflxrfwqahedx920v6t200t2e2q5yknzullw0rsdhvlx9m78vuqy74zrpfat4r4mrug3usp7lqu96rt8wuc5pqq2fpsh2wuc73ah5m2m4e8lk85dj2elaemhxz8v8knlzm6uqxyvw0",
+            "address": "tpc1plz9mhdvxyfv8agf5dj43re9m3meyee5q52wzmv",
+            "availability_score": 1
+          },
+          {
+            "hash": "f326df5e314adafa84750cb0dbf54a0c539acd85021807d7f517d46d1dc2dc91",
+            "data": "a971f634ac301e8fbd50079bcefe6e2e67ae5bfbb1e87c19c79881e76cb4fc1a4df0055bca310a4608947365c1b118b604da6e2b13acae1fe6a9d7ccd71427ed2c7cc1f1039fca1330c1101ca9beb5b19ba4b21e686988c0c29711e167a8210d010000000000000000000000000000000000000000000000",
+            "public_key": "tpublic1p49clvd9vxq0gl02sq7dualnw9en6uklmk858cxw8nzq7wm95lsdymuq9t09rzzjxpz28xewpkyvtvpx6dc438t9wrln2n47v6u2z0mfv0nqlzqulegfnpsgsrj5madd3nwjty8ngdxyvps5hz8sk02ppp5ucl97e",
+            "number": 1,
+            "address": "tpc1p7en3wmz2ak4zfhq97gtm43glkshwe85evs9nrn",
+            "availability_score": 0.9873096446700508
+          },
+          {
+            "hash": "258c57ef16603f11285546c5aa56af8c88bb8ab492f736ce76ce4d38e40dfa57",
+            "data": "b995a16c5a726a476d2106dc28dab3014f0b5abe28c98689abe7e48a788b1709805ed1d9c4e55405b46d8dcb6d34d2df04b277f569385d1a071a250a315ecb2094a014d939a67b33053089a0411f839dafea110b0ddb5f652902a2422668f24b020000000000000000000000000000000000000000000000",
+            "public_key": "tpublic1phx26zmz6wf4ywmfpqmwz3k4nq98skk479rycdzdtuljg57ytzuycqhk3m8zw24q9k3kcmjmdxnfd7p9jwl6kjwzargr35fg2x90vkgy55q2djwdx0ves2vyf5pq3lqua4l4pzzcdmd0k22gz5fpzv68jfvw33k4t",
+            "number": 2,
+            "address": "tpc1phurpmx9ules5tl7756gemzu3j0m2y2ghpdpkpd",
+            "availability_score": 0.9898477157360406
+          },
+          {
+            "hash": "5a8a87594479f37e77e9eb743d91df434aa50763372f78d9af1f373d7834474c",
+            "data": "90f85d63f7980cbbbbdf90b00e2b7f6bdfa7924898c6985f5864a7fd923aeca06fefd7bb5ac64b9e4117a7ccbef2e674019587bfcad47081ae16d534e3eafd20962a612e81a4233c585b40beda14d8bcd82339456dfe8b209622f69f45e30539030000000000000000000000000000000000000000000000",
+            "public_key": "tpublic1pjru96clhnqxthw7ljzcqu2mld0060yjgnrrfsh6cvjnlmy36ajsxlm7hhddvvju7gyt60n977tn8gqv4s7lu44rssxhpd4f5u0406gyk9fsjaqdyyv79sk6qhmdpfk9umq3nj3tdl69jp93z7605tcc98ys6g33t",
+            "number": 3,
+            "address": "tpc1pjv83q7nwp506mxnzjg73gennxtwggpjse5z37k",
+            "availability_score": 0.022842639593908642
+          }
+        ],
+        "protocol_versions": {
+          "0": 100
+        }
+      }
+    }
+  },
+  "note": ""
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Full quality gate before anything is pushed; the repo has no remote
+# today, so this guards the push path once one exists.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+make ci

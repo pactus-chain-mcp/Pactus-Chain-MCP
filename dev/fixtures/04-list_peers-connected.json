@@ -1,0 +1,20 @@
+{
+  "name": "04-list_peers-connected",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.network.list_peers",
+    "params": {
+      "include_disconnected": false
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {}
+    }
+  },
+  "note": ""
+}

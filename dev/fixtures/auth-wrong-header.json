@@ -1,0 +1,22 @@
+{
+  "name": "auth-wrong-header",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "unknown",
+  "request": {
+    "method": "pactus.network.ping",
+    "params": {},
+    "auth": "probeuser:***"
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+        "code": -32098,
+        "message": "rpc error: code = Unauthenticated desc = username or password is invalid"
+      }
+    }
+  },
+  "note": "basic_auth set on node; wrong password (redacted)"
+}

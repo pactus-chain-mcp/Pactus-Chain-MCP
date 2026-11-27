@@ -1,0 +1,25 @@
+{
+  "name": "42-verify_message-badin",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.utils.verify_message",
+    "params": {
+      "message": "x",
+      "signature": "zz",
+      "public_key": "tpc1bad"
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+        "code": -32098,
+        "message": "rpc error: code = InvalidArgument desc = invalid public key"
+      }
+    }
+  },
+  "note": "malformed inputs: expect InvalidArgument error"
+}

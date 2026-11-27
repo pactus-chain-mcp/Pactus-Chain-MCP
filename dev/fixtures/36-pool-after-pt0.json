@@ -1,0 +1,223 @@
+{
+  "name": "36-pool-after-pt0",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.blockchain.get_tx_pool_content",
+    "params": {
+      "payload_type": 0
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "txs": [
+          {
+            "id": "4fab73c618a48918b31fabd372be14bef148b577a25ee665d3e8caa68aef1204",
+            "version": 1,
+            "lock_time": 381,
+            "payload_type": 3,
+            "Payload": {
+              "Sortition": {
+                "address": "tpc1pjv83q7nwp506mxnzjg73gennxtwggpjse5z37k",
+                "proof": "836329cbb4b90c9d569d0c41c357aa06429615aa5b52d8c52adda2fd155b8b631cb8cf86167750a207ed714844534a59"
+              }
+            },
+            "public_key": "tpublic1pjru96clhnqxthw7ljzcqu2mld0060yjgnrrfsh6cvjnlmy36ajsxlm7hhddvvju7gyt60n977tn8gqv4s7lu44rssxhpd4f5u0406gyk9fsjaqdyyv79sk6qhmdpfk9umq3nj3tdl69jp93z7605tcc98ys6g33t",
+            "signature": "a7f0b33d33c300810ce674d85fb2c1cf261d01c4b926922d94629d97fe73e50850240f1688c1efa72729f7151112ec8f"
+          },
+          {
+            "id": "c359fada77df31b3324d860f600cc797e302f7bfbfffde9221e0df04329acf9b",
+            "version": 1,
+            "lock_time": 382,
+            "payload_type": 3,
+            "Payload": {
+              "Sortition": {
+                "address": "tpc1phurpmx9ules5tl7756gemzu3j0m2y2ghpdpkpd",
+                "proof": "82945499e74f5fd9275ae81950ab290d093ada3ca697fe5c5f7e0c10bb3dd189594f7b0e286513d14901780785e2269b"
+              }
+            },
+            "public_key": "tpublic1phx26zmz6wf4ywmfpqmwz3k4nq98skk479rycdzdtuljg57ytzuycqhk3m8zw24q9k3kcmjmdxnfd7p9jwl6kjwzargr35fg2x90vkgy55q2djwdx0ves2vyf5pq3lqua4l4pzzcdmd0k22gz5fpzv68jfvw33k4t",
+            "signature": "96e708d3e60c3ec0d02e088c2935897a77d85ce74474204a7a7f5705eab8a6fcf128d22ff25012b613a7e45465be6959"
+          },
+          {
+            "id": "70efa71613899be0898ffb1f0a475529bce379ab14e3fe019e139cdedb91e072",
+            "version": 1,
+            "lock_time": 384,
+            "payload_type": 3,
+            "Payload": {
+              "Sortition": {
+                "address": "tpc1phurpmx9ules5tl7756gemzu3j0m2y2ghpdpkpd",
+                "proof": "ad5b8cbe027ad499f9afd59dabd069637e7182c8592942853dc81bed9b31952bce43dda092ef3865ccb59425abc6473a"
+              }
+            },
+            "public_key": "tpublic1phx26zmz6wf4ywmfpqmwz3k4nq98skk479rycdzdtuljg57ytzuycqhk3m8zw24q9k3kcmjmdxnfd7p9jwl6kjwzargr35fg2x90vkgy55q2djwdx0ves2vyf5pq3lqua4l4pzzcdmd0k22gz5fpzv68jfvw33k4t",
+            "signature": "8ed64e5ba3820d703cea5a265908fe4533b46955af39c49233576620563730c9b589baaa51c6b62f5e8b99bcd57f01dc"
+          },
+          {
+            "id": "a2895cfa9694a266707d58ab66afc4817648183ed2064872fc07ff6af3c70f2f",
+            "version": 1,
+            "lock_time": 387,
+            "payload_type": 3,
+            "Payload": {
+              "Sortition": {
+                "address": "tpc1pjv83q7nwp506mxnzjg73gennxtwggpjse5z37k",
+                "proof": "8dd19b26b85781b1a057bdec57cf3380be9a3d94851bee555702a028fccdd139089abd8e298a0cb19aa5c8070721506e"
+              }
+            },
+            "public_key": "tpublic1pjru96clhnqxthw7ljzcqu2mld0060yjgnrrfsh6cvjnlmy36ajsxlm7hhddvvju7gyt60n977tn8gqv4s7lu44rssxhpd4f5u0406gyk9fsjaqdyyv79sk6qhmdpfk9umq3nj3tdl69jp93z7605tcc98ys6g33t",
+            "signature": "84d13e8067ca56f5ae3eceba12ffb2c1e7aca30909b0107e8f07c2fa300d3c7a263691a60bf68ad9b18c8a8c5c3bb6de"
+          },
+          {
+            "id": "25d8be9c3a2870402d46820fdb4d03807f188ac2d084242c5a1fc16cfa83cc16",
+            "version": 1,
+            "lock_time": 388,
+            "payload_type": 3,
+            "Payload": {
+              "Sortition": {
+                "address": "tpc1pjv83q7nwp506mxnzjg73gennxtwggpjse5z37k",
+                "proof": "8bcf810240cd4c38e637ab2ac257c0deb0c63455688a451be211aa0605338c6509b89fc45fbf6c7ccd5ffee50be6ca99"
+              }
+            },
+            "public_key": "tpublic1pjru96clhnqxthw7ljzcqu2mld0060yjgnrrfsh6cvjnlmy36ajsxlm7hhddvvju7gyt60n977tn8gqv4s7lu44rssxhpd4f5u0406gyk9fsjaqdyyv79sk6qhmdpfk9umq3nj3tdl69jp93z7605tcc98ys6g33t",
+            "signature": "b63accb46269a65311fdbb63d28f01afb276ae5827ddffa9d1d20a31b60d1288a2082264bfe84cbc519081925d0704e4"
+          },
+          {
+            "id": "d4bd7b68c9c865c1bffb3c3f13a63abf8f2fb11f7207853fd7ee594fb050c180",
+            "version": 1,
+            "lock_time": 389,
+            "payload_type": 3,
+            "Payload": {
+              "Sortition": {
+                "address": "tpc1plz9mhdvxyfv8agf5dj43re9m3meyee5q52wzmv",
+                "proof": "88c9af806973a2b1d4dc56fb7ae06c22c81557be6080231212484c83259f20b446555336323b940ddc8908e04e0af8d8"
+              }
+            },
+            "public_key": "tpublic1p5j2ytt77hxkdampxm4lzplyflxrfwqahedx920v6t200t2e2q5yknzullw0rsdhvlx9m78vuqy74zrpfat4r4mrug3usp7lqu96rt8wuc5pqq2fpsh2wuc73ah5m2m4e8lk85dj2elaemhxz8v8knlzm6uqxyvw0",
+            "signature": "913332a17c4c4459b51f9e04c578f6df50313306d8ffa81caba3f30d333d33b416e01481504fa03dba36dcd08b5dd84f"
+          },
+          {
+            "id": "df526138c01ad654a3e48144a732831c52843de3455d836e172f434d7eb9dd1c",
+            "version": 1,
+            "lock_time": 389,
+            "payload_type": 3,
+            "Payload": {
+              "Sortition": {
+                "address": "tpc1p7en3wmz2ak4zfhq97gtm43glkshwe85evs9nrn",
+                "proof": "877f46a3ac93038ea39a2aa38b28d45a21cfa2f017d02f41d11e6fc484136be32c561c570833a43875bdd5f74192a735"
+              }
+            },
+            "public_key": "tpublic1p49clvd9vxq0gl02sq7dualnw9en6uklmk858cxw8nzq7wm95lsdymuq9t09rzzjxpz28xewpkyvtvpx6dc438t9wrln2n47v6u2z0mfv0nqlzqulegfnpsgsrj5madd3nwjty8ngdxyvps5hz8sk02ppp5ucl97e",
+            "signature": "b1157999202e1617dea82c8438fa3a291757ff11fcde4910fe71a48cef603345b89f50c592fc017dbf5a959263f4a511"
+          },
+          {
+            "id": "7440ed93a166483985f2add5e34b7e2b15507744994375bb5acf1dc9a1a166f2",
+            "version": 1,
+            "lock_time": 390,
+            "payload_type": 3,
+            "Payload": {
+              "Sortition": {
+                "address": "tpc1phurpmx9ules5tl7756gemzu3j0m2y2ghpdpkpd",
+                "proof": "a04aaa68ac3903cd5296159c76aa61426e264f1aa5bb40f8caf0d43349833a4ac849950201f766860ddfeb41ad303dfa"
+              }
+            },
+            "public_key": "tpublic1phx26zmz6wf4ywmfpqmwz3k4nq98skk479rycdzdtuljg57ytzuycqhk3m8zw24q9k3kcmjmdxnfd7p9jwl6kjwzargr35fg2x90vkgy55q2djwdx0ves2vyf5pq3lqua4l4pzzcdmd0k22gz5fpzv68jfvw33k4t",
+            "signature": "898a873a5b8cbca5cc1695e4d3ba4edd312fcb3d9093a073ecfb74e4a6aa4e7260e33912d830840cbd457b6bdfd3a9b4"
+          },
+          {
+            "id": "08bb9daec40d3ebe27bcaa45851393920ce64a61998c871e20a6b29b6b23ea9f",
+            "version": 1,
+            "lock_time": 390,
+            "payload_type": 3,
+            "Payload": {
+              "Sortition": {
+                "address": "tpc1pjv83q7nwp506mxnzjg73gennxtwggpjse5z37k",
+                "proof": "96db4daeb7fec007fe27391f616ff34a84626052fa18607557725396ab514f63544c97d28fa8619683b0cf4412a57748"
+              }
+            },
+            "public_key": "tpublic1pjru96clhnqxthw7ljzcqu2mld0060yjgnrrfsh6cvjnlmy36ajsxlm7hhddvvju7gyt60n977tn8gqv4s7lu44rssxhpd4f5u0406gyk9fsjaqdyyv79sk6qhmdpfk9umq3nj3tdl69jp93z7605tcc98ys6g33t",
+            "signature": "998151a8b9c7602618e381d0b124296eb1b54320c0a7340edee5f656af631b4e9d6b135f70cf5fb877a21d8d6134c312"
+          },
+          {
+            "id": "d6349cb8b6132690a1b264f0fd83dc8720534e89d4def2e8e1b112cb10669b45",
+            "version": 1,
+            "lock_time": 392,
+            "payload_type": 3,
+            "Payload": {
+              "Sortition": {
+                "address": "tpc1plz9mhdvxyfv8agf5dj43re9m3meyee5q52wzmv",
+                "proof": "b49774f3189e9db1b2186a5d49f3e9c9ca68098f40b9c9f747fcdcc8b804e2822c611992ba681820673c167cc2464294"
+              }
+            },
+            "public_key": "tpublic1p5j2ytt77hxkdampxm4lzplyflxrfwqahedx920v6t200t2e2q5yknzullw0rsdhvlx9m78vuqy74zrpfat4r4mrug3usp7lqu96rt8wuc5pqq2fpsh2wuc73ah5m2m4e8lk85dj2elaemhxz8v8knlzm6uqxyvw0",
+            "signature": "8009d6e08a7533719b9298f51b1cf13116ba9d8b7c267d22e171c9ee7a0c6eddb689d8611b203533610a773cac538fe4"
+          },
+          {
+            "id": "100e880b6032d175b5866c420097d8d848e274d28c7a35122dfff5f51aaaec10",
+            "version": 1,
+            "lock_time": 392,
+            "payload_type": 3,
+            "Payload": {
+              "Sortition": {
+                "address": "tpc1p7en3wmz2ak4zfhq97gtm43glkshwe85evs9nrn",
+                "proof": "8fcdbfb3533a7224f6c6a11fbd8d9be73e90d0a6deeb00aa5639abad1b1fc3ce5233740387bb25f270ba6e4751683848"
+              }
+            },
+            "public_key": "tpublic1p49clvd9vxq0gl02sq7dualnw9en6uklmk858cxw8nzq7wm95lsdymuq9t09rzzjxpz28xewpkyvtvpx6dc438t9wrln2n47v6u2z0mfv0nqlzqulegfnpsgsrj5madd3nwjty8ngdxyvps5hz8sk02ppp5ucl97e",
+            "signature": "8c0dedb637d13eff33b41aa992d5be08f1127d4f2851b36b8a89b8893d1a479d64a70ba3a4ecae035aa216ba54076292"
+          },
+          {
+            "id": "5c31a3a57f8e497fc5f7d7e4faffa4e609083efd568816bd727f8a815e8682a6",
+            "version": 1,
+            "lock_time": 393,
+            "payload_type": 3,
+            "Payload": {
+              "Sortition": {
+                "address": "tpc1plz9mhdvxyfv8agf5dj43re9m3meyee5q52wzmv",
+                "proof": "a5132c13260aed3dc11ae5905d90771c08d95fa562547d7d2248c54170ab2f9cff2286c77acb62fe4954d42ae60f5f8f"
+              }
+            },
+            "public_key": "tpublic1p5j2ytt77hxkdampxm4lzplyflxrfwqahedx920v6t200t2e2q5yknzullw0rsdhvlx9m78vuqy74zrpfat4r4mrug3usp7lqu96rt8wuc5pqq2fpsh2wuc73ah5m2m4e8lk85dj2elaemhxz8v8knlzm6uqxyvw0",
+            "signature": "b9cb1af64e33a31468dfb7b5706bda7537b29a1cc6511f453223f9cf1d0cb6c4a482edf032cb68daa1924eb84067bf81"
+          },
+          {
+            "id": "1548763a6ca6c3cfe5902054758d003ccbb91609f3865147d741a65cc73b1585",
+            "version": 1,
+            "lock_time": 394,
+            "payload_type": 3,
+            "Payload": {
+              "Sortition": {
+                "address": "tpc1p7en3wmz2ak4zfhq97gtm43glkshwe85evs9nrn",
+                "proof": "9309b86b9c6fb0fcac56f22c7d9d8874cd5d9c4cb54f4b3f5f3f26afc8d9fe6a30b279fca08c2d0170afe3f052baa4a0"
+              }
+            },
+            "public_key": "tpublic1p49clvd9vxq0gl02sq7dualnw9en6uklmk858cxw8nzq7wm95lsdymuq9t09rzzjxpz28xewpkyvtvpx6dc438t9wrln2n47v6u2z0mfv0nqlzqulegfnpsgsrj5madd3nwjty8ngdxyvps5hz8sk02ppp5ucl97e",
+            "signature": "97c596338faa863b50fba1913e4b2ed2a118194d642543e94b7b5ac58f19599f6bb9dfc7883836318d30725ef5c496cf"
+          },
+          {
+            "id": "9818ba130d513d60ce0ea8ae0d5260334750e930542cfe83613140b621fd424d",
+            "version": 1,
+            "lock_time": 396,
+            "value": 1000000000,
+            "fee": 10000000,
+            "payload_type": 1,
+            "Payload": {
+              "Transfer": {
+                "sender": "tpc1rdgtxqzddp58vy9486wnmltq74z7vrd4583le4q",
+                "receiver": "tpc1rj65g93q7lpdq0366vst22l7va9d26j3ls23x9s",
+                "amount": 1000000000
+              }
+            },
+            "memo": "pactus-mcp-probe",
+            "public_key": "tpublic1ryn3sq0mkxkq455hxaqwawu050lmysy3v8y50dpaukzvzpc96lhqsvehxgr",
+            "signature": "a6b0ba44a06c2652d6a20de8fc2fdb4eb9fdc07b43cdca34703162ae510131d6015d6dd4ee5085f9306c643ee317524439a875338b7e53878928ff0ec5adcc06"
+          }
+        ]
+      }
+    }
+  },
+  "note": "right after submit: expect the memo'd transfer"
+}

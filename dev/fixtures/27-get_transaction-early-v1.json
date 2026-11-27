@@ -1,0 +1,49 @@
+{
+  "name": "27-get_transaction-early-v1",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.transaction.get_transaction",
+    "params": {
+      "id": "f7fd9a1fe358304d064329ac6ed46d9cc6266ccdc231df8de3b20f9b162cc3e4",
+      "verbosity": 1
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "block_height": 2,
+        "block_time": 1794222080,
+        "transaction": {
+          "id": "f7fd9a1fe358304d064329ac6ed46d9cc6266ccdc231df8de3b20f9b162cc3e4",
+          "version": 1,
+          "lock_time": 2,
+          "value": 1000000000,
+          "payload_type": 6,
+          "Payload": {
+            "BatchTransfer": {
+              "sender": "000000000000000000000000000000000000000000",
+              "recipients": [
+                {
+                  "receiver": "tpc1z2z6q7ylz9xkavmwrkw904pr0vvprwg5y9kzqw0",
+                  "amount": 300000000
+                },
+                {
+                  "receiver": "tpc1rdgtxqzddp58vy9486wnmltq74z7vrd4583le4q",
+                  "amount": 700000000
+                }
+              ]
+            }
+          },
+          "block_height": 2,
+          "confirmed": true,
+          "confirmations": 393
+        }
+      }
+    }
+  },
+  "note": ""
+}

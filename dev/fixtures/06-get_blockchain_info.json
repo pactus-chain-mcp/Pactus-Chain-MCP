@@ -1,0 +1,31 @@
+{
+  "name": "06-get_blockchain_info",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.blockchain.get_blockchain_info",
+    "params": {}
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "last_block_height": 395,
+        "last_block_hash": "ea7133c1c59f86a11058bca1aa03d40c3bfa6ea8b452373733182fa520184a48",
+        "last_block_time": 1794230050,
+        "total_accounts": 103,
+        "total_validators": 4,
+        "active_validators": 4,
+        "total_power": 4,
+        "committee_power": 4,
+        "in_committee": true,
+        "committee_size": 4,
+        "chain_type": 2,
+        "sync_progress": 0.9994222992489891
+      }
+    }
+  },
+  "note": ""
+}

@@ -1,0 +1,24 @@
+{
+  "name": "28-get_transaction-early-v2",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.transaction.get_transaction",
+    "params": {
+      "id": "f7fd9a1fe358304d064329ac6ed46d9cc6266ccdc231df8de3b20f9b162cc3e4",
+      "verbosity": 2
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "block_height": 2,
+        "block_time": 1794222080
+      }
+    }
+  },
+  "note": "oneof payload of a bonded early tx"
+}

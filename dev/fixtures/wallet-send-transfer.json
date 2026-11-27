@@ -1,0 +1,14 @@
+{
+  "name": "wallet-send-transfer",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "command": "pactus-wallet send transfer tpc1rdgtxqzddp58vy9486wnmltq74z7vrd4583le4q tpc1rj65g93q7lpdq0366vst22l7va9d26j3ls23x9s 1 -p [password] --no-confirm --memo pactus-mcp-probe",
+    "note": "sent from a throwaway copy of the wallet (the node holds the original DB locked); password redacted, passed via argv"
+  },
+  "response": {
+    "http_status": 0,
+    "body": "\ud83d\udcdd Transaction Details:\n   Type   : Transfer\n   From   : tpc1rdgtxqzddp58vy9486wnmltq74z7vrd4583le4q\n   To     : tpc1rj65g93q7lpdq0366vst22l7va9d26j3ls23x9s\n   Amount : 1 PAC\n   Fee    : 0.01 PAC\n   Memo   : pactus-mcp-probe\n\n\n\u2705 Transaction signed successfully\n   Signed transaction data: 00018c01000080ade204107061637475732d6d63702d70726f626501036a166009ad0d0ec216a7d3a7bfac1ea8bcc1b6b40396a882c41ef85a07c75a6416a57fcce95aad4a3f8094ebdc03a6b0ba44a06c2652d6a20de8fc2fdb4eb9fdc07b43cdca34703162ae510131d6015d6dd4ee5085f9306c643ee317524439a875338b7e53878928ff0ec5adcc0624e3003f7635815a52e6e81dd771f47ff648122c3928f687bcb09820e0bafdc1\n\n\n\u2705 Transaction broadcast successfully!\n   Transaction ID: 9818ba130d513d60ce0ea8ae0d5260334750e930542cfe83613140b621fd424d\n"
+  },
+  "note": "pool submission; tx identified by its memo"
+}

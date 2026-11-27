@@ -1,0 +1,89 @@
+{
+  "name": "39-block-with-probe-tx-v2",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.blockchain.get_block",
+    "params": {
+      "height": 396,
+      "verbosity": 2
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "height": 396,
+        "hash": "fe7c1bc663e47fbff867a556ee7fd398719f2cb1a4bc8b85c060a33484a033dd",
+        "block_time": 1794230060,
+        "header": {
+          "version": 5,
+          "prev_block_hash": "ea7133c1c59f86a11058bca1aa03d40c3bfa6ea8b452373733182fa520184a48",
+          "state_root": "02c708b70fcedc99f807adb81fd5242923b7b61322d347355d54a5c9d3fbfeff",
+          "sortition_seed": "b84e9a692f9ebacb208b2c17e33727289d153f7230fe9753e9f1b17fe88439a4649469a854a72bbbe38e04ced505c86c",
+          "proposer_address": "tpc1phurpmx9ules5tl7756gemzu3j0m2y2ghpdpkpd"
+        },
+        "prev_cert": {
+          "hash": "a5ad56e9295e4982ed147e5d72598a96885fd5b3153b00a4f276bffa5124cb36",
+          "committers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "absentees": [
+            3
+          ],
+          "signature": "acad656b8f857e12c4fdc6da603cac68d628901dd8ef58cfcd0c49b92108f739070368ce6a10d46842ebac4601960a19"
+        },
+        "txs": [
+          {
+            "id": "badcdd154c20048a7658748f02a40a25b3869bcd407622e273e8d251025fcf2b",
+            "version": 1,
+            "lock_time": 396,
+            "value": 1010000000,
+            "payload_type": 6,
+            "Payload": {
+              "BatchTransfer": {
+                "sender": "000000000000000000000000000000000000000000",
+                "recipients": [
+                  {
+                    "receiver": "tpc1z0779te7cjap8v60l8xnvsau02xp9jyqhn7trpq",
+                    "amount": 300000000
+                  },
+                  {
+                    "receiver": "tpc1rdgtxqzddp58vy9486wnmltq74z7vrd4583le4q",
+                    "amount": 710000000
+                  }
+                ]
+              }
+            },
+            "block_height": 396
+          },
+          {
+            "id": "9818ba130d513d60ce0ea8ae0d5260334750e930542cfe83613140b621fd424d",
+            "version": 1,
+            "lock_time": 396,
+            "value": 1000000000,
+            "fee": 10000000,
+            "payload_type": 1,
+            "Payload": {
+              "Transfer": {
+                "sender": "tpc1rdgtxqzddp58vy9486wnmltq74z7vrd4583le4q",
+                "receiver": "tpc1rj65g93q7lpdq0366vst22l7va9d26j3ls23x9s",
+                "amount": 1000000000
+              }
+            },
+            "memo": "pactus-mcp-probe",
+            "public_key": "tpublic1ryn3sq0mkxkq455hxaqwawu050lmysy3v8y50dpaukzvzpc96lhqsvehxgr",
+            "signature": "a6b0ba44a06c2652d6a20de8fc2fdb4eb9fdc07b43cdca34703162ae510131d6015d6dd4ee5085f9306c643ee317524439a875338b7e53878928ff0ec5adcc06",
+            "block_height": 396
+          }
+        ]
+      }
+    }
+  },
+  "note": "oneof shape inside a block with our transfer"
+}

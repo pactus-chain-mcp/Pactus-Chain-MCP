@@ -1,0 +1,46 @@
+{
+  "name": "03-get_network_info",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.network.get_network_info",
+    "params": {}
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "network_name": "pactus-localnet",
+        "metric_info": {
+          "total_invalid": {},
+          "total_sent": {
+            "bytes": 567611,
+            "bundles": 2643
+          },
+          "total_received": {},
+          "message_sent": {
+            "3": {
+              "bytes": 8160,
+              "bundles": 34
+            },
+            "5": {
+              "bytes": 69871,
+              "bundles": 200
+            },
+            "7": {
+              "bytes": 278314,
+              "bundles": 1811
+            },
+            "8": {
+              "bytes": 211266,
+              "bundles": 598
+            }
+          }
+        }
+      }
+    }
+  },
+  "note": ""
+}

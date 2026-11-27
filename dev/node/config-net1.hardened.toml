@@ -1,0 +1,97 @@
+[node]
+  reward_addresses = []
+
+[store]
+  path = 'data'
+  retention_days = 30
+
+[network]
+  network_key = 'network_key'
+  public_addr = ''
+  listen_addrs = []
+  bootstrap_addrs = []
+  max_connections = 16
+  enable_udp = true
+  enable_nat_service = false
+  enable_upnp = false
+  enable_relay = false
+  enable_relay_service = false
+  enable_mdns = true
+  enable_metrics = false
+  force_private_network = true
+
+[sync]
+  moniker = 'localnet'
+  session_timeout = '10s'
+
+  [sync.firewall]
+    banned_nets = []
+
+    [sync.firewall.rate_limit]
+      block_topic = 1
+      transaction_topic = 5
+      consensus_topic = 0
+
+[tx_pool]
+  max_size = 1000
+
+  [tx_pool.fee]
+    fixed_fee = 0.01
+    daily_limit = 360
+    unit_price = 0.0
+
+[logger]
+  colorful = true
+  filename = 'pactus.log'
+  max_size = 10
+  max_backups = 0
+  rotate_log_after_days = 1
+  compress = true
+  targets = ['console', 'file']
+
+  [logger.levels]
+    _consensus = 'warn'
+    _firewall = 'warn'
+    _grpc = 'info'
+    _html = 'info'
+    _http = 'info'
+    _jsonrpc = 'info'
+    _network = 'error'
+    _pool = 'error'
+    _state = 'info'
+    _sync = 'error'
+    _zmq = 'info'
+    default = 'info'
+
+[grpc]
+  enable = true
+  enable_wallet = false
+  listen = '127.0.0.1:50051'
+  basic_auth = ''
+
+[jsonrpc]
+  enable = true
+  listen = '127.0.0.1:8545'
+  origins = []
+
+[http]
+  enable = false
+  listen = '127.0.0.1:8080'
+  base_path = '/http'
+  enable_cors = false
+
+[html]
+  enable = false
+  listen = '127.0.0.1:0'
+  enable_pprof = false
+
+[zeromq]
+  zmqpubblockinfo = 'tcp://127.0.0.1:28332'
+  zmqpubtxinfo = 'tcp://127.0.0.1:28333'
+  zmqpubrawblock = 'tcp://127.0.0.1:28334'
+  zmqpubrawtx = 'tcp://127.0.0.1:28335'
+  zmqpubanchorinfo = 'tcp://127.0.0.1:28336'
+  zmqpubhwm = 1000
+
+[wallet]
+  lock_mode = true

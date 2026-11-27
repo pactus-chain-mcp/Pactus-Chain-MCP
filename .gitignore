@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+dist/
+
+# Local node runtime (data dirs, logs) and secrets
+local/
+.env
+
+# Probe outputs for NON-localnet runs (the pinned localnet truth in dev/fixtures/ is tracked)
+dev/fixtures-*/
+
+# External reference material and local design notes (kept on disk, out
+# of the package)
+pactus-mcp/
+
+pactus-mcp-build-guide.md

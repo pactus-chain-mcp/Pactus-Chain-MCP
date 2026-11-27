@@ -1,0 +1,72 @@
+{
+  "name": "16-block-3-v2",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.blockchain.get_block",
+    "params": {
+      "height": 3,
+      "verbosity": 2
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "height": 3,
+        "hash": "92954c295a03aa4f4a23c7c98bb481a63521e4898c5320d583cb736204ee233a",
+        "block_time": 1794222090,
+        "header": {
+          "version": 5,
+          "prev_block_hash": "dd0d317e3536f74b069582352c24bef568055bfa3983a7027aaedf396843d710",
+          "state_root": "2fcabe0f0aade7e8813d784e051547d3bce0cb5bd804c73b5a8fb9eeb9fff0aa",
+          "sortition_seed": "a9c4675d5d990759295ad0cf22e7c9e544771136272a15ce6099afd9a806dd98f5f4dd297bc6bbc962f00e4b9b715c6d",
+          "proposer_address": "tpc1phurpmx9ules5tl7756gemzu3j0m2y2ghpdpkpd"
+        },
+        "prev_cert": {
+          "hash": "ce431565b7c09772377796cc5b4ec520147ac7bbf1c0cf487de964b0dd376a1e",
+          "committers": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "absentees": [
+            3
+          ],
+          "signature": "b4e44f95414c0184a909d43b3e41d0d1491f7e3ec39113834781e0f003f6b8e2a86aca3cafe2632fe4b9a4847e193257"
+        },
+        "txs": [
+          {
+            "id": "1f919e5450614bc6b0310abb22e975dbbef38286ad3b7d33aa7c5f2bc47778be",
+            "version": 1,
+            "lock_time": 3,
+            "value": 1000000000,
+            "payload_type": 6,
+            "Payload": {
+              "BatchTransfer": {
+                "sender": "000000000000000000000000000000000000000000",
+                "recipients": [
+                  {
+                    "receiver": "tpc1z9ecyfujmq7x6l0d6p9vwt90nvrefrd7tsdjsjq",
+                    "amount": 300000000
+                  },
+                  {
+                    "receiver": "tpc1rdgtxqzddp58vy9486wnmltq74z7vrd4583le4q",
+                    "amount": 700000000
+                  }
+                ]
+              }
+            },
+            "block_height": 3,
+            "confirmed": true,
+            "confirmations": 392
+          }
+        ]
+      }
+    }
+  },
+  "note": ""
+}

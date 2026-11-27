@@ -1,0 +1,80 @@
+[build-system]
+requires = ["hatchling==1.32.4"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pactus-chain-mcp"
+version = "0.1.0"
+description = "MCP server for Pactus blockchain data: read the chain, build unsigned transactions, and broadcast with environment gates. The server never signs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+# bech32 (BIP-173 only) was removed: it fails every live Pactus
+# address (bech32m); the BIP-350 check is vendored in validation.py.
+# All pins are exact and ship in the wheel metadata, so uvx, pip and
+# `uv sync` from the sdist all resolve the identical set (the transitive
+# pins used to be uv constraint-dependencies, which bind only uv lock
+# flows and are ignored by pip).
+dependencies = [
+    "anyio==4.15.1",
+    "click==8.5.0",
+    "httpx2==2.16.0",
+    "mcp==2.3.0",
+    "mypy-extensions==1.1.0",
+    "pydantic==2.14.2",
+    "python-multipart==0.0.32",
+    "typing-inspection==0.4.4",
+]
+
+[project.scripts]
+pactus-chain-mcp = "pactus_chain_mcp.server:main"
+pactus-chain-mcp-readonly = "pactus_chain_mcp.readonly:main"
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    "ruff==0.17.2",
+    "mypy==2.4.0",
+    # One-time node config hash generation; never a runtime dep
+    "bcrypt==5.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pactus_chain_mcp"]
+
+[tool.hatch.build.targets.sdist]
+# Allowlist: only these paths enter the source distribution; the
+# artifact test re-checks the built file list against it.
+only-include = [
+    "src/pactus_chain_mcp",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+    "uv.lock",
+    ".env.example",
+    ".gitattributes",
+    ".gitignore",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+# Paths that are not this project's code: out of lint.
+extend-exclude = ["pactus-mcp", "pactus-mcp-build-guide.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests", "dev"]
+# Same non-project paths: out of typecheck.
+exclude = ["pactus-mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: needs a running localnet node (docker)",
+]

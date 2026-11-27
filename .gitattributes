@@ -1,0 +1,17 @@
+# One working tree, two sides: Windows and the dev container share this
+# folder (and .git). CRLF endings break the byte-exact tests, the shell
+# scripts (bad interpreter /bin/sh^M) and the git hooks, so every text
+# file is pinned to LF on every platform.
+* text=auto eol=lf
+
+# Executable files, pinned explicitly: their shebang line must stay LF so
+# the container can exec the hooks and the node start scripts.
+*.sh text eol=lf
+.githooks/pre-commit text eol=lf
+.githooks/pre-push text eol=lf
+
+# Devcontainer files: read by Docker and VS Code, never executed; pin LF
+# so a Windows checkout can never rewrite them.
+.devcontainer/Dockerfile text eol=lf
+.devcontainer/devcontainer.json text eol=lf
+.devcontainer/devcontainer-lock.json text eol=lf

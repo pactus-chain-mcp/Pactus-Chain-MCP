@@ -1,0 +1,21 @@
+{
+  "name": "01-auth-no-header",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "unknown",
+  "request": {
+    "method": "pactus.network.ping",
+    "params": {}
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+        "code": -32098,
+        "message": "rpc error: code = Unauthenticated desc = failed to extract basic auth from header"
+      }
+    }
+  },
+  "note": "basic_auth set on node; call WITHOUT Authorization header"
+}

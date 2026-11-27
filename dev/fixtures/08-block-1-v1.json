@@ -1,0 +1,39 @@
+{
+  "name": "08-block-1-v1",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.blockchain.get_block",
+    "params": {
+      "height": 1,
+      "verbosity": 1
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "height": 1,
+        "hash": "3375423d44f25f18f1a735c85293ccd6022d677fc994cc25a2aa485378690682",
+        "block_time": 1794222070,
+        "header": {
+          "version": 5,
+          "prev_block_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "state_root": "00b9c257d0597c24d4de2e3006b8e670ea9c44a278a5237c9d9f84cd96540249",
+          "sortition_seed": "aef766aabb11ed5365f7b12eead3eeb1d5bc90b39579561efc3ea3626299b458d18dbaf555c71da467b0a32d13dfc22a",
+          "proposer_address": "tpc1plz9mhdvxyfv8agf5dj43re9m3meyee5q52wzmv"
+        },
+        "txs": [
+          {
+            "id": "27b3e76269816bdf6998b9ccfde48526fb30e41e13816da38e3f3b1967b3b941",
+            "data": "020101000000000006000202cdf8b3cebf83e42d63ab81f8d0415dd930b8df4080c6868f01036a166009ad0d0ec216a7d3a7bfac1ea8bcc1b6b480cee4cd02",
+            "Payload": null
+          }
+        ]
+      }
+    }
+  },
+  "note": ""
+}

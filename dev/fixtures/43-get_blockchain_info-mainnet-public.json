@@ -1,0 +1,31 @@
+{
+  "name": "43-get_blockchain_info-mainnet-public",
+  "url": "https://bootstrap1.pactus.org/jsonrpc",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.blockchain.get_blockchain_info",
+    "params": {}
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "last_block_height": 8797656,
+        "last_block_hash": "d15f06184a67439974c3212856bb2f8a88a39a497a197b63c8abe1e69cf077d5",
+        "last_block_time": 1795169500,
+        "total_accounts": 5158,
+        "total_validators": 9912,
+        "active_validators": 7001,
+        "total_power": 6202578423725131,
+        "committee_power": 50225000000000,
+        "committee_size": 51,
+        "average_score": 100,
+        "sync_progress": 0.9999998876930318,
+        "blocks_left": 1
+      }
+    }
+  },
+  "note": "Public mainnet registry host (not Pactus-documented, community registry only): chain_type is omitted on the wire (mainnet = 0, omitempty) while the chain-proof fields are present. Test data for the self-check absent-chain_type acceptance."
+}

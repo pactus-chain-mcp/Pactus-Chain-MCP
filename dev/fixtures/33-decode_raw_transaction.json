@@ -1,0 +1,37 @@
+{
+  "name": "33-decode_raw_transaction",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.transaction.decode_raw_transaction",
+    "params": {
+      "raw_transaction": "02018b01000080ade204197061637475732d6d63702d70726f62652d756e7369676e656401036a166009ad0d0ec216a7d3a7bfac1ea8bcc1b6b40396a882c41ef85a07c75a6416a57fcce95aad4a3f8094ebdc03"
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "transaction": {
+          "id": "7eb7a1724174a769a8056839d04a331d62334f6836b27fb9bf0d957a881b98ec",
+          "version": 1,
+          "lock_time": 395,
+          "value": 1000000000,
+          "fee": 10000000,
+          "payload_type": 1,
+          "Payload": {
+            "Transfer": {
+              "sender": "tpc1rdgtxqzddp58vy9486wnmltq74z7vrd4583le4q",
+              "receiver": "tpc1rj65g93q7lpdq0366vst22l7va9d26j3ls23x9s",
+              "amount": 1000000000
+            }
+          },
+          "memo": "pactus-mcp-probe-unsigned"
+        }
+      }
+    }
+  },
+  "note": ""
+}

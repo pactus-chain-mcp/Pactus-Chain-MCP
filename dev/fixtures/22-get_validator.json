@@ -1,0 +1,23 @@
+{
+  "name": "22-get_validator",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.blockchain.get_validator",
+    "params": {
+      "address": "tpc1rdgtxqzddp58vy9486wnmltq74z7vrd4583le4q"
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "error": {
+        "code": -32098,
+        "message": "rpc error: code = NotFound desc = validator not found"
+      }
+    }
+  },
+  "note": ""
+}

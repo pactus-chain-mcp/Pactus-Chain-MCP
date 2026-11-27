@@ -1,0 +1,22 @@
+{
+  "name": "41-verify_message-badsig",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.utils.verify_message",
+    "params": {
+      "message": "pactus-mcp-probe-message",
+      "signature": "cc6666cd3ceec56fc0108b9c54c6cdc4540020532159228e820b7821bcde94bf7488cb8bf0e37f84526f2d430e2ef5893eb6afe92e7a4e53ea2c0720ba5c1c0c",
+      "public_key": "tpublic1rfj66ha4d08alt2auet7vy6wctnfx28k5hzzmtp5lysdwmu99hg5scpg5ya"
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {}
+    }
+  },
+  "note": "one flipped signature bit: expect is_valid=false"
+}

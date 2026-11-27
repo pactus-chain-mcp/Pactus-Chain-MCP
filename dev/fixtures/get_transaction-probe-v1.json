@@ -1,0 +1,43 @@
+{
+  "name": "get_transaction-probe-v1",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "node=daemon/node-version=1.17.0/protocol-version=5/os=linux/arch=amd64",
+  "request": {
+    "method": "pactus.transaction.get_transaction",
+    "params": {
+      "id": "9818ba130d513d60ce0ea8ae0d5260334750e930542cfe83613140b621fd424d",
+      "verbosity": 1
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "block_height": 396,
+        "block_time": 1794230060,
+        "transaction": {
+          "id": "9818ba130d513d60ce0ea8ae0d5260334750e930542cfe83613140b621fd424d",
+          "version": 1,
+          "lock_time": 396,
+          "value": 1000000000,
+          "fee": 10000000,
+          "payload_type": 1,
+          "Payload": {
+            "Transfer": {
+              "sender": "tpc1rdgtxqzddp58vy9486wnmltq74z7vrd4583le4q",
+              "receiver": "tpc1rj65g93q7lpdq0366vst22l7va9d26j3ls23x9s",
+              "amount": 1000000000
+            }
+          },
+          "memo": "pactus-mcp-probe",
+          "public_key": "tpublic1ryn3sq0mkxkq455hxaqwawu050lmysy3v8y50dpaukzvzpc96lhqsvehxgr",
+          "signature": "a6b0ba44a06c2652d6a20de8fc2fdb4eb9fdc07b43cdca34703162ae510131d6015d6dd4ee5085f9306c643ee317524439a875338b7e53878928ff0ec5adcc06",
+          "block_height": 396
+        }
+      }
+    }
+  },
+  "note": "committed probe transfer: full oneof payload + confirmations"
+}

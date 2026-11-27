@@ -1,0 +1,19 @@
+{
+  "name": "auth-with-header",
+  "url": "http://127.0.0.1:8545",
+  "node_version": "unknown",
+  "request": {
+    "method": "pactus.network.ping",
+    "params": {},
+    "auth": "probeuser:***"
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {}
+    }
+  },
+  "note": "basic_auth set on node; correct credentials (redacted)"
+}
