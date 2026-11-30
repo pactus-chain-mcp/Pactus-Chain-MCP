@@ -53,7 +53,7 @@ from pactus_chain_mcp.payload import (
     extract_send,
 )
 from pactus_chain_mcp.rate import TokenBucket
-from pactus_chain_mcp.rpc import RpcClient, RpcClientLike, RpcError
+from pactus_chain_mcp.rpc import RpcClient, RpcClientLike, RpcError, RpcNodeError
 from pactus_chain_mcp.schemas import (
     ACCOUNT,
     BLOCK,
@@ -152,9 +152,26 @@ class StartupError(RuntimeError):
     """The server refused to start. The message is for you, not the model."""
 
 
+def _pruning_height(info: dict[str, Any]) -> int | None:
+    """The node's pruning height when it says it is pruned, else None.
+    A pruned node keeps only the blocks ABOVE this height (live: the block
+    at pruning_height itself is gone)."""
+    pruning = info.get("pruning_height")
+    if info.get("is_pruned") is True and type(pruning) is int and pruning > 0:
+        return pruning
+    return None
+
+
 async def _height_in_range(app: AppContext, height: int) -> None:
-    """Refuse a height clearly above the (5-s-stale) cached chain height."""
+    """Refuse a height clearly above the (5-s-stale) cached chain height,
+    or at/below a pruned node's pruning height (no node call is made)."""
     info = await app.store.chain_info(app.client)
+    pruning = _pruning_height(info)
+    if pruning is not None and height <= pruning:
+        raise ToolError(
+            f"Block {height} is pruned on this node. It keeps only blocks above "
+            f"{pruning}. Use a full (archive) node, or check pactusscan.com."
+        )
     last = info.get("last_block_height")
     if isinstance(last, bool) or not isinstance(last, int):
         return  # cached chain info unusable; let the node answer
@@ -163,6 +180,38 @@ async def _height_in_range(app: AppContext, height: int) -> None:
             f"Height {height} is above the current chain height {last}; "
             "a node cannot know a future block."
         )
+
+
+async def _query_or_pruned_hint(
+    app: AppContext, method: str, params: dict[str, Any], *, is_tx: bool = False
+) -> dict[str, Any]:
+    """store.query, but a "not found" from a pruned node says the item may
+    be older than the node keeps. The hint is server text plus a checked
+    int; the node's own error text still never reaches the model."""
+    try:
+        return await app.store.query(app.client, method, params)
+    except RpcNodeError as exc:
+        if exc.category != "not found":
+            raise
+        try:
+            pruning = _pruning_height(await app.store.chain_info(app.client))
+        except RpcError:
+            pruning = None
+        if pruning is None:
+            raise
+        if is_tx:
+            # A pruned node answers the same for an old tx and a missing one.
+            hint = (
+                f"This node is pruned (it keeps only blocks above {pruning}): the "
+                "transaction may not exist, or may be pruned. The node cannot tell "
+                "the two apart."
+            )
+        else:
+            hint = (
+                f"This node is pruned (it keeps only blocks above {pruning}); the "
+                "block may be older than that."
+            )
+        raise ToolError(f"{exc} {hint}") from None
 
 
 def _canon_txs(
@@ -382,7 +431,7 @@ def build_server(
         verbosity = validate_block_verbosity(verbosity)
         tx_limit = validate_block_tx_limit(tx_limit)
         await _height_in_range(app, height)
-        raw = await app.store.query(app.client, M_BLOCK, {"height": height, "verbosity": verbosity})
+        raw = await _query_or_pruned_hint(app, M_BLOCK, {"height": height, "verbosity": verbosity})
         return _canon_txs(dict(raw), BLOCK, caps={"txs": tx_limit}, network=app.config.network)
 
     @server.tool()
@@ -393,8 +442,8 @@ def build_server(
         app = _read_app()
         height = validate_height(height)
         await _height_in_range(app, height)
-        raw = await app.store.query(
-            app.client, "pactus.blockchain.get_block_hash", {"height": height}
+        raw = await _query_or_pruned_hint(
+            app, "pactus.blockchain.get_block_hash", {"height": height}
         )
         if "hash" not in raw:
             raise ToolError("The node did not return a block hash.")
@@ -408,8 +457,8 @@ def build_server(
         """
         app = _read_app()
         block_hash = validate_hash(hash)
-        raw = await app.store.query(
-            app.client, "pactus.blockchain.get_block_height", {"hash": block_hash}
+        raw = await _query_or_pruned_hint(
+            app, "pactus.blockchain.get_block_height", {"hash": block_hash}
         )
         if "height" not in raw:
             raise ToolError("The node did not return a block height.")
@@ -512,8 +561,11 @@ def build_server(
         app = _read_app()
         txid = validate_txid(id)
         verbosity = validate_tx_verbosity(verbosity)
-        raw = await app.store.query(
-            app.client, "pactus.transaction.get_transaction", {"id": txid, "verbosity": verbosity}
+        raw = await _query_or_pruned_hint(
+            app,
+            "pactus.transaction.get_transaction",
+            {"id": txid, "verbosity": verbosity},
+            is_tx=True,
         )
         out: dict[str, Any] = {}
         if isinstance(raw.get("transaction"), dict):

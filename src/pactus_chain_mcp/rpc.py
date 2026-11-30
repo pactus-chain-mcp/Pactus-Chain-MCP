@@ -70,7 +70,9 @@ class RpcNodeError(RpcError):
         # compromised node may send, message is attacker-writable text.
         code_text = str(code)[:32] if isinstance(code, int) else "?"
         log.error("node error code=%s: %s", code_text, message)
-        super().__init__(_NODE_ERROR_MESSAGES[_node_error_category(message)])
+        # The fixed category, so callers can branch without matching text.
+        self.category = _node_error_category(message)
+        super().__init__(_NODE_ERROR_MESSAGES[self.category])
 
 
 def _node_error_category(message: str) -> str:

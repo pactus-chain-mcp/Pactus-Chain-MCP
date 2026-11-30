@@ -128,7 +128,9 @@ def chain_info(last: int, pruning: int | None = None) -> dict[str, Any]:
         (100, chain_info(100), False),  # the very latest height is excluded
         (101, chain_info(100), False),  # above chain tip
         (59, chain_info(100, pruning=60), False),  # pruned
-        (60, chain_info(100, pruning=60), True),  # pruning_height itself stays
+        (60, chain_info(100, pruning=60), False),  # the block AT pruning_height is gone too
+        (61, chain_info(100, pruning=60), True),  # first kept block
+        (61, {"last_block_height": 100, "pruning_height": True}, True),  # bool is not a height
     ],
 )
 def test_in_finality_window(height: int, info: dict[str, Any], expected: bool) -> None:
@@ -328,6 +330,24 @@ def test_new_pruning_height_invalidates_stale_blocks() -> None:
     asyncio.run(store.query(client, M_BLOCK, {"height": 50}))
     block_calls = [c for c in client.calls if c[0] == M_BLOCK]
     assert len(block_calls) == 2  # stale block re-fetched, not served from cache
+
+
+def test_pruning_height_itself_is_evicted() -> None:
+    # Live pruned nodes drop the block AT pruning_height (first kept = +1).
+    clock = FakeClock()
+    store = Store(Cache(1024, clock=clock))
+    client = FakeClient(
+        {
+            M_CHAIN_INFO: chain_info(100),
+            M_BLOCK: {"height": 60, "hash": "h60", "txs": []},
+        }
+    )
+    asyncio.run(store.query(client, M_BLOCK, {"height": 60}))
+    clock.now += 5.1
+    client.results[M_CHAIN_INFO] = chain_info(200, pruning=60)
+    asyncio.run(store.chain_info(client))
+    asyncio.run(store.query(client, M_BLOCK, {"height": 60}))
+    assert len([c for c in client.calls if c[0] == M_BLOCK]) == 2
 
 
 def test_block_fetch_pulls_chain_info_once_when_cache_empty() -> None:

@@ -3,7 +3,7 @@
 The cache policy is the single source of truth here:
   - get_blockchain_info: TTL 5 s (throttle, not a truth source).
   - get_block_height (hash -> height): immutable, forever.
-  - get_block: only while pruning_height <= height < last_height (finality margin
+  - get_block: only while pruning_height < height < last_height (finality margin
     0, settled live: a committed block is final); key (height, hash,
     verbosity) — v0/v1 are different wire shapes; verbosity 2 never cached
     (too big); pruned heights evicted on new chain info.
@@ -42,9 +42,10 @@ def in_finality_window(height: int, chain_info: dict[str, Any]) -> bool:
     if not isinstance(last, int):
         return False
     pruning = chain_info.get("pruning_height", 0)
-    if not isinstance(pruning, int):
+    if type(pruning) is not int:
         pruning = 0
-    return pruning <= height < last - FINALITY_MARGIN
+    # Live pruned nodes drop the block AT pruning_height: first kept = +1.
+    return pruning < height < last - FINALITY_MARGIN
 
 
 class SingleFlight:
@@ -204,9 +205,10 @@ class Store:
         if method == M_CHAIN_INFO:
             self._cache.set("chain_info", result, TTL_CHAIN_INFO_S)
             pruning = result.get("pruning_height")
-            if isinstance(pruning, int) and pruning > 0:
-                self._cache.evict_blocks_below(pruning)
-                self._block_index = {h: x for h, x in self._block_index.items() if h >= pruning}
+            if type(pruning) is int and pruning > 0:
+                # The block at pruning_height is gone too: evict through it.
+                self._cache.evict_blocks_below(pruning + 1)
+                self._block_index = {h: x for h, x in self._block_index.items() if h > pruning}
         elif method == M_BLOCK_HEIGHT:
             self._cache.set(("block_height", params.get("hash")), result, FOREVER)
         elif method == M_BLOCK:
