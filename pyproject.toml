@@ -9,6 +9,16 @@ description = "MCP server for Pactus blockchain data: read the chain, build unsi
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
+authors = [{ name = "Page-900" }]
+keywords = ["mcp", "pactus", "blockchain", "json-rpc", "model-context-protocol"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries",
+]
 # bech32 (BIP-173 only) was removed: it fails every live Pactus
 # address (bech32m); the BIP-350 check is vendored in validation.py.
 # All pins are exact and ship in the wheel metadata, so uvx, pip and
@@ -25,6 +35,12 @@ dependencies = [
     "python-multipart==0.0.32",
     "typing-inspection==0.4.4",
 ]
+
+[project.urls]
+Homepage = "https://github.com/pactus-chain-mcp/Pactus-Chain-MCP"
+Documentation = "https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/tree/main/docs"
+Issues = "https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/issues"
+Releases = "https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/releases"
 
 [project.scripts]
 pactus-chain-mcp = "pactus_chain_mcp.server:main"
