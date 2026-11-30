@@ -110,11 +110,12 @@ def test_preflight_rejects_node_errors_as_startup_failure() -> None:
 
 def test_preflight_rejects_missing_chain_type() -> None:
     # Absent chain_type on a non-mainnet network: refused even with the
-    # proof fields (silence is mainnet-only consent).
+    # proof fields (silence is mainnet-only consent). The proof says
+    # "mainnet node", so the refusal names the mismatch.
     fake = FakeClient(chain_info={"last_block_height": 5, "total_validators": 3})
 
     async def run() -> None:
-        with pytest.raises(StartupError, match="chain_type"):
+        with pytest.raises(StartupError, match="Network mismatch.*mainnet node"):
             await preflight(make_config("localnet"), client_factory=lambda c: fake)
 
     asyncio.run(run())
@@ -137,8 +138,37 @@ def test_preflight_refuses_missing_chain_type_on_testnet_with_proof() -> None:
     fake = FakeClient(chain_info={"last_block_height": 5, "total_validators": 3})
 
     async def run() -> None:
-        with pytest.raises(StartupError, match="chain_type"):
+        with pytest.raises(StartupError, match="Network mismatch.*mainnet node"):
             await preflight(make_config("testnet"), client_factory=lambda c: fake)
+
+    asyncio.run(run())
+
+
+def test_preflight_mainnet_mismatch_message_names_setting_url_and_fix() -> None:
+    fake = FakeClient(chain_info={"last_block_height": 5, "total_validators": 3})
+
+    async def run() -> None:
+        with pytest.raises(StartupError) as info:
+            await preflight(make_config("testnet"), client_factory=lambda c: fake)
+        text = str(info.value)
+        assert "PACTUS_NETWORK" in text
+        assert "network setting" in text
+        assert "is testnet" in text
+        assert URL in text
+        assert "set the network to mainnet" in text
+        assert "Is it a Pactus JSON-RPC node?" not in text
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("network", ["testnet", "localnet"])
+def test_preflight_bare_answer_off_mainnet_keeps_generic_refusal(network: str) -> None:
+    # No chain proof: nothing says "mainnet", so no mismatch is claimed.
+    fake = FakeClient(chain_info={"last_block_hash": "ab" * 32})
+
+    async def run() -> None:
+        with pytest.raises(StartupError, match="Is it a Pactus JSON-RPC node"):
+            await preflight(make_config(network), client_factory=lambda c: fake)
 
     asyncio.run(run())
 
@@ -236,7 +266,7 @@ def test_preflight_refuses_mainnet_node_under_testnet_label() -> None:
     fake = FakeClient(chain_info=raw["response"]["body"]["result"])
 
     async def run() -> None:
-        with pytest.raises(StartupError, match="chain_type"):
+        with pytest.raises(StartupError, match="Network mismatch.*mainnet node"):
             await preflight(make_config("testnet"), client_factory=lambda c: fake)
 
     asyncio.run(run())

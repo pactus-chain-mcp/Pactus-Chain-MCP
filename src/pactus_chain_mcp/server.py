@@ -1,8 +1,8 @@
 """Server assembly: config -> client + store -> MCP server over stdio.
 
 Fail closed: before serving, the startup self-check calls get_blockchain_info
-and refuses to start on a non-JSON-RPC answer or a chain_type that does not
-match PACTUS_NETWORK. stdio hygiene: JSON-RPC only on stdout, all
+and refuses to start on a non-JSON-RPC answer or a node of another network
+than PACTUS_NETWORK. stdio hygiene: JSON-RPC only on stdout, all
 logging to stderr.
 """
 
@@ -236,10 +236,19 @@ async def self_check(client: RpcClient, store: Store, config: Config) -> None:
                 f"Point PACTUS_JSONRPC_URL at a {config.network} node or set PACTUS_NETWORK."
             )
         return
-    if config.network == "mainnet" and (
+    has_chain_proof = (
         type(info.get("last_block_height")) is int and type(info.get("total_validators")) is int
-    ):
+    )
+    if has_chain_proof and config.network == "mainnet":
         return
+    if has_chain_proof:
+        # A real chain answer with no chain_type: only mainnet nodes send that.
+        raise StartupError(
+            f"Network mismatch: the network setting (PACTUS_NETWORK) is "
+            f"{config.network}, but {config.jsonrpc_url} looks like a mainnet node "
+            "(it sends no chain_type, which only mainnet nodes do). Point the "
+            f"endpoint at a {config.network} node, or set the network to mainnet."
+        )
     raise StartupError(
         f"Network check failed: {config.jsonrpc_url} did not answer "
         "get_blockchain_info with a chain_type or the mainnet chain proof "
