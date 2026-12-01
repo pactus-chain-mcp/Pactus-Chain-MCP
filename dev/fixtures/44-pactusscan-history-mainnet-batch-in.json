@@ -1,0 +1,62 @@
+{
+  "name": "44-pactusscan-history-mainnet-batch-in",
+  "url": "https://api.pactusscan.com",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/account/pc1zmy564huaxd4cmzgyujqe55dr3pgsg336pp4m3l/txs",
+    "params": {
+      "page": 1,
+      "limit": 3
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "pages": 12696,
+      "per_page": 3,
+      "total": 38087,
+      "txs": [
+        {
+          "hash": "6548595c744f4baa1a117f0e5c9da087fa903a9fb75ab9152eab6ed42dd6c016",
+          "block_height": 8884896,
+          "block_time": 1796041920,
+          "payload_type": 6,
+          "direction": 1,
+          "amount": 150000000,
+          "fee": 0,
+          "sender": "000000000000000000000000000000000000000000",
+          "receiver": "",
+          "memo": "",
+          "recipient_count": 3
+        },
+        {
+          "hash": "f30c705d22bf6d63424a911a69f79ba4fe5fe0229c9ccf63b6bf983c14440ff7",
+          "block_height": 8884796,
+          "block_time": 1796040920,
+          "payload_type": 6,
+          "direction": 1,
+          "amount": 150000000,
+          "fee": 0,
+          "sender": "000000000000000000000000000000000000000000",
+          "receiver": "",
+          "memo": "",
+          "recipient_count": 2
+        },
+        {
+          "hash": "8f6679df9b99038adf76cea5ba26bdbe8946faf7e150b1d2b0a5adaba31422e1",
+          "block_height": 8884696,
+          "block_time": 1796039920,
+          "payload_type": 6,
+          "direction": 1,
+          "amount": 150000000,
+          "fee": 0,
+          "sender": "000000000000000000000000000000000000000000",
+          "receiver": "",
+          "memo": "",
+          "recipient_count": 2
+        }
+      ]
+    }
+  },
+  "note": "PactusScan explorer API (third party, recorded 2026-11-30). Reward receiver: batch_transfer from the treasury (all-zero sender), direction 1 = in, receiver empty, recipient_count present."
+}

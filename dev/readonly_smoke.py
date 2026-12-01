@@ -2,7 +2,7 @@
 
 Reads only against the endpoint the zero-config default picks (public
 mainnet, reads only): the initialize handshake, tools/list (exactly the
-18 reading tools), get_node_info (the provenance fields), get_chain_info
+19 reading tools), get_node_info (the provenance fields), get_chain_info
 (a live height), and the startup line on stderr.
 
 Usage:
@@ -23,7 +23,7 @@ import mcp_stdio
 
 TIMEOUT_S = 60.0  # preflight makes one real network call to the public mainnet
 
-# The read-only entry's registry: the 18 reading tools, in order (kept in
+# The read-only entry's registry: the 19 reading tools, in order (kept in
 # sync with tests/unit/test_server.py READONLY_TOOL_ORDER).
 READONLY_TOOLS = (
     "get_chain_info",
@@ -44,6 +44,7 @@ READONLY_TOOLS = (
     "list_peers",
     "verify_message",
     "decode_raw_transaction",
+    "decode_address",
 )
 
 DEFAULT_URL = "https://bootstrap1.pactus.org/jsonrpc"
@@ -117,7 +118,7 @@ def main(argv: list[str]) -> int:
         tools = mcp_stdio.wait_for(stdout, 2, TIMEOUT_S)["result"]["tools"]
         names = [t["name"] for t in tools]
         assert names == list(READONLY_TOOLS), (
-            f"tool list is not the 18 reading tools in order:\n{names}"
+            f"tool list is not the 19 reading tools in order:\n{names}"
         )
 
         mcp_stdio.send(
@@ -148,7 +149,7 @@ def main(argv: list[str]) -> int:
         assert isinstance(chain["last_block_height"], int) and chain["last_block_height"] > 0, chain
         assert chain["network"] == "mainnet", chain
         print(f"SMOKE PASS: startup line: {startup_line}")
-        print(f"SMOKE PASS: {len(names)} tools (18 reading tools, no tx send family)")
+        print(f"SMOKE PASS: {len(names)} tools (19 reading tools, no tx send family)")
         print(
             f"SMOKE PASS: zero env -> network {node['network']!r} at {node['node_url']} "
             f"(provenance {node['provenance']!r})"

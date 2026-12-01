@@ -111,6 +111,22 @@ def _five_to_eight(data5: list[int]) -> list[int] | None:
     return out
 
 
+def _address_body(data5: list[int]) -> tuple[int, list[int]]:
+    """(type, 20-byte hash) of a decoded address, or ToolError naming the fault."""
+    if not data5:
+        raise ToolError("Invalid address: missing type group")
+    type_byte = data5[0]
+    payload = _five_to_eight(data5[1:])
+    if payload is None or len(payload) != _ADDR_PAYLOAD_BYTES:
+        got = 0 if payload is None else len(payload)
+        raise ToolError(
+            f"Invalid address length: expected {_ADDR_PAYLOAD_BYTES} payload bytes, got {got}"
+        )
+    if type_byte not in _ADDR_TYPES:
+        raise ToolError(f"Unknown address type: {type_byte} (expected 1, 2, 3 or 4)")
+    return type_byte, payload
+
+
 def validate_address(addr: str, network: str) -> str:
     """Raises ToolError naming the problem and the fix; returns the address."""
     if not isinstance(addr, str):
@@ -128,18 +144,49 @@ def validate_address(addr: str, network: str) -> str:
             f"Wrong network prefix: got {preview}, expected {expected_hrp}1 "
             f"(PACTUS_NETWORK={network}; set PACTUS_NETWORK for other-network addresses)"
         )
-    if not data5:
-        raise ToolError("Invalid address: missing type group")
-    type_byte = data5[0]
-    payload = _five_to_eight(data5[1:])
-    if payload is None or len(payload) != _ADDR_PAYLOAD_BYTES:
-        got = 0 if payload is None else len(payload)
-        raise ToolError(
-            f"Invalid address length: expected {_ADDR_PAYLOAD_BYTES} payload bytes, got {got}"
-        )
-    if type_byte not in _ADDR_TYPES:
-        raise ToolError(f"Unknown address type: {type_byte} (expected 1, 2, 3 or 4)")
+    _address_body(data5)
     return addr
+
+
+# Address prefix -> the network(s) that use it (localnet shares tpc).
+_NETWORK_BY_HRP = {"pc": "mainnet", "tpc": "testnet or localnet"}
+
+
+def describe_address(addr: object) -> dict[str, object]:
+    """Decode any network's address locally: prefix, type, 20-byte hash.
+
+    Unlike validate_address this is not a network gate: a testnet address
+    decodes on a mainnet server. Raises ToolError naming the problem.
+    """
+    if not isinstance(addr, str):
+        raise ToolError(f"Invalid address: expected a string, got {type(addr).__name__}")
+    if addr == TREASURY_ADDRESS:
+        return {
+            "address": addr,
+            "valid": True,
+            "address_network": "any",
+            "kind": "account",
+            "type": "treasury",
+        }
+    decoded = bech32m_decode(addr)
+    if decoded is None:
+        raise ToolError("Invalid address checksum: not a valid bech32m string")
+    hrp, data5 = decoded
+    if hrp not in _NETWORK_BY_HRP:
+        raise ToolError(
+            "Unknown address prefix: expected pc1 (mainnet) or tpc1 (testnet or localnet)"
+        )
+    type_byte, payload = _address_body(data5)
+    return {
+        "address": addr.lower(),
+        "valid": True,
+        "address_network": _NETWORK_BY_HRP[hrp],
+        "hrp": hrp,
+        "kind": "validator" if type_byte == _VALIDATOR_ADDR_TYPE else "account",
+        "type": _ADDR_TYPES[type_byte],
+        "type_number": type_byte,
+        "hash_hex": bytes(payload).hex(),
+    }
 
 
 def validate_height(height: int, current_height: int | None = None) -> int:
@@ -215,6 +262,21 @@ def validate_block_tx_limit(v: int) -> int:
 def validate_pool_limit(v: int) -> int:
     """1..1000 (get_mempool limit)."""
     return validate_enum(v, "limit", 1, MAX_POOL_LIMIT)
+
+
+# PactusScan's own page maximum; above it the API quietly sends 25 rows.
+MAX_HISTORY_LIMIT = 100
+MAX_HISTORY_PAGE = 1_000_000
+
+
+def validate_history_page(v: int) -> int:
+    """1..1,000,000 (get_address_history page)."""
+    return validate_enum(v, "page", 1, MAX_HISTORY_PAGE)
+
+
+def validate_history_limit(v: int) -> int:
+    """1..100 (get_address_history limit): refused, never silently changed."""
+    return validate_enum(v, "limit", 1, MAX_HISTORY_LIMIT)
 
 
 def validate_validator_number(n: int) -> int:

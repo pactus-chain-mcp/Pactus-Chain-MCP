@@ -29,6 +29,7 @@ TOOL_ORDER = (
     "list_peers",
     "verify_message",
     "decode_raw_transaction",
+    "decode_address",
     # builders + guarded broadcast: keep in sync with
     # tests/unit/test_stdio_hygiene.py TOOL_ORDER and the test_server registry pin
     "build_transfer",

@@ -73,6 +73,8 @@ class Config:
     broadcast_allow_addresses: frozenset[str] = frozenset()
     broadcast_state_dir: str = DEFAULT_STATE_DIR
     read_rate_per_min: int = DEFAULT_READ_RATE_PER_MIN
+    # Opt-in third-party lookups (PactusScan): addresses leave the machine.
+    address_history_enabled: bool = False
 
 
 PROVENANCE_PUBLIC = "public community RPC"
@@ -201,6 +203,9 @@ def load_config(env: Mapping[str, str], *, defaults: Mapping[str, str] | None = 
         ),
         broadcast_state_dir=_state_dir(env.get("PACTUS_BROADCAST_STATE_DIR")),
         read_rate_per_min=_read_rate(env.get("PACTUS_READ_CALLS_PER_MINUTE")),
+        address_history_enabled=_flag(
+            env.get("PACTUS_ENABLE_ADDRESS_HISTORY"), "PACTUS_ENABLE_ADDRESS_HISTORY"
+        ),
     )
 
 

@@ -17,11 +17,11 @@ public mainnet node — the server refuses to start.
 
 ## Security
 
-- **The read-only entry point exposes no send tool.** It registers the 18
+- **The read-only entry point exposes no send tool.** It registers the 19
   reading tools only: the unsigned-tx builders and `broadcast_transaction`
   are not in its tool list, so a steered model cannot name them. The
   package still contains the full server for your own use — the full entry
-  keeps all 24 tools and its env gates.
+  keeps all 25 tools and its env gates.
 - **The server never signs.** The 5 builder tools return UNSIGNED
   transactions; `broadcast_transaction` sends only what you signed
   outside, and only when `PACTUS_ENABLE_BROADCAST=1` is set in the server's
@@ -57,6 +57,17 @@ public mainnet node — the server refuses to start.
   invalid input / already submitted / unknown). The full original goes to
   the server log, where you read it — a compromised node cannot
   steer the AI through the error channel.
+- **Address history is off, and it is a third party.**
+  `get_address_history` exists only when you set
+  `PACTUS_ENABLE_ADDRESS_HISTORY=1`. It is the one tool that talks to a
+  host other than your node: the PactusScan explorer API. Each call sends
+  the address to that host. The host is fixed in code per network (no
+  setting can point it elsewhere), redirects are not followed, the answer
+  is read in a capped stream (1 MiB), every number must be a real integer
+  or the whole answer is refused, memos arrive wrapped as untrusted text,
+  and PactusScan's own error text never reaches the model. Every answer
+  names its source. PactusScan can still be wrong or omit transactions:
+  check one that matters with `get_transaction` on your node.
 - **Read rate limit.** Read tools draw from a token bucket (default 120
   calls/minute, burst 10; a cache hit counts too); the broadcaster keeps
   its own 1-per-60-s gate. `PACTUS_READ_CALLS_PER_MINUTE=0` turns the limit
@@ -88,9 +99,15 @@ resolves it from the index within the declared ranges (a documented
   cannot express x64-only, so the caveat is this statement. Workaround:
   install uv yourself (`winget install --id=astral-sh.uv -e`) — the client
   prefers a system uv over its bundled download.
-- **Pruned nodes:** past the retention window, old blocks and transactions
-  come back "not found" (`get_blockchain_info` shows `is_pruned` and
-  `pruning_height`).
+- **Pruned nodes:** a pruned node keeps only the blocks above its
+  `pruning_height`. A block at or below it is refused with a "pruned"
+  message, and no call goes to the node. An old transaction comes back
+  "not found" with a note that the node is pruned: a pruned node gives the
+  same answer for a transaction that never existed, so the server cannot
+  tell the two apart.
+- **Address history is third-party data.** `get_address_history` (off by
+  default) shows what PactusScan reports, not what your node knows. It
+  needs PactusScan to be up, and it has no localnet support.
 - **You run the server; this repo ships no hosted one.** It talks to any
   Pactus JSON-RPC node you point it at — your own or a public testnet RPC
   (`docs/sending-and-mainnet.md`).
@@ -100,8 +117,8 @@ resolves it from the index within the declared ranges (a documented
   (one POSIX-only lock test skips there), Ctrl+C exits quietly, the
   `.mcpb` installs in Claude Desktop (Settings, Desktop app, Extensions)
   and a live chat answered a chain question — the answer named the
-  network — and mainnet reads answer on every one of the 18 reading
-  tools.
+  network — and mainnet reads answered on every one of the 18 reading
+  tools of v0.1.0.
   Still untested: pointing the extension at another host through its
   settings page, Cursor, and the own-node setup (Docker + the repo's shell
   scripts). The spend lock's cross-process

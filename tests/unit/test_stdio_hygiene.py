@@ -51,6 +51,7 @@ TOOL_ORDER = (
     "list_peers",
     "verify_message",
     "decode_raw_transaction",
+    "decode_address",
     "build_transfer",
     "build_bond",
     "build_unbond",

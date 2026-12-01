@@ -1,4 +1,4 @@
-"""24-tool integration layer: every tool's happy path
+"""25-tool integration layer: every tool's happy path
 against the seeded throwaway localnet node. The real txs are the fixture's
 wallet transfers (the seed and the pool tx), not fixture copies.
 

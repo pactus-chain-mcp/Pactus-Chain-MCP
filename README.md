@@ -30,6 +30,11 @@ works).
 5. Ask: "What is the current Pactus block height?" The AI answers and
    names the network.
 
+Use Chat mode. In Claude Desktop's Code mode, Claude may not call the
+extension and may answer from memory. There, add the server to Claude
+Code (see [AI agent commands](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/agents.md))
+or tell Claude to use the pactus-chain tools.
+
 With no settings the server reads the public mainnet at
 `https://bootstrap1.pactus.org/jsonrpc`. Compare the answer with
 pactusscan.com.
@@ -116,11 +121,17 @@ for more clients and a built wheel.
 - An account balance; validators, the committee and stakes
 - A committed or pending transaction; whether a signed one is valid
 - Node health: peers, sync, configuration
+- What an address is: its network, account or validator, key type
+- Opt-in: the past transactions of an address, from the
+  [PactusScan](https://pactusscan.com) explorer (set
+  `PACTUS_ENABLE_ADDRESS_HISTORY=1`; the address is sent to PactusScan)
 
 ## Safety
 
-- Reads only by default. The recommended entry registers the 18 reading
+- Reads only by default. The recommended entry registers the 19 reading
   tools and no send tools, so a model on it cannot name a send tool.
+- Address history is off by default. When you switch it on, it is the one
+  tool that asks a third party (PactusScan), and every answer says so.
 - The server never signs, holds no key and touches no wallet.
 - Sending is off unless you turn it on: two environment gates, and
   mainnet needs a spending cap on top.
@@ -133,7 +144,7 @@ for more clients and a built wheel.
 
 - [Known limits and the full trust notes](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/security.md)
 - [Windows quick start and platform coverage](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/windows.md)
-- [The 24 tools and all settings](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/tools.md)
+- [The 25 tools (plus 1 opt-in) and all settings](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/tools.md)
 - [Sending: the flow, the guards, the audit, the test-it-yourself checklist](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/sending-and-mainnet.md)
 - [Your own node](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/own-node.md)
 - [Development: make commands, hooks, layout](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/develop.md)

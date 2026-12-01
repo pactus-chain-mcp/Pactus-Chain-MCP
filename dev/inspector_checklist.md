@@ -8,7 +8,7 @@ checklist is the second pair of eyes — what an actual client sees.
 
 ## When to run
 
-- At the 24-tool step (now shipped).
+- At the 25-tool step (now shipped).
 - At ship, before the registration recipe is handed out.
 
 ## Prerequisites
@@ -32,10 +32,12 @@ PACTUS_JSONRPC_URL=http://127.0.0.1:8545 PACTUS_NETWORK=localnet
 ```
 
 1. **List tools.** Open the inspector against
-   `uv run python -m pactus_chain_mcp`. Expect **24 tools**: the 18 read
+   `uv run python -m pactus_chain_mcp`. Expect **25 tools**: the 19 read
    tools, then the 5 builders and the env-gated broadcaster. Tool
    descriptions name the untrusted-text fields where chain text can appear
-   (memo, moniker).
+   (memo, moniker). With `PACTUS_ENABLE_ADDRESS_HISTORY=1` on mainnet or
+   testnet, one more read tool appears: `get_address_history` (third-party
+   PactusScan data; never on localnet).
 2. **Call 3 tools.**
    - `get_chain_info` → `last_block_height` int > 0; power as a `_nanopac`
      string + `_pac` number.

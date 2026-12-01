@@ -1,9 +1,9 @@
 """Live read matrix: drive the readonly entry against a real public node and
-call all 18 reading tools with inputs derived from live chain data.
+call all the reading tools with inputs derived from live chain data.
 
 Reads only: no builders, no broadcast, no PACTUS_ENABLE_BROADCAST. The
 harness pins PACTUS_READ_CALLS_PER_MINUTE=0 (the dev-harness convention,
-same as spawn_server) so the 18 rapid calls are not rate-refused.
+same as spawn_server) so the rapid calls are not rate-refused.
 
 Exits 0 when every tool answered (ok, or a refusal the harness documents
 as expected) and 1 on a crash, timeout or protocol break.
@@ -12,6 +12,10 @@ Usage:
     python dev/read_matrix.py --network testnet
     python dev/read_matrix.py --network mainnet
     python dev/read_matrix.py --network mainnet --url https://host/jsonrpc
+    python dev/read_matrix.py --network mainnet --with-history
+
+--with-history also enables the opt-in third-party address-history tool and
+calls it once (it reads the PactusScan API, not the node).
 """
 
 from __future__ import annotations
@@ -38,7 +42,7 @@ DEFAULT_URLS = {
 # from read-only live data (builders are excluded from the readonly entry),
 # so an even-length hex the node must refuse exercises the decode path.
 SYNTHETIC_RAW = "deadbeef"
-# The readonly entry's registry: the 18 reading tools, in order (kept in
+# The readonly entry's registry: the reading tools, in order (kept in
 # sync with tests/unit/test_server.py READONLY_TOOL_ORDER).
 READONLY_TOOLS = (
     "get_chain_info",
@@ -59,14 +63,17 @@ READONLY_TOOLS = (
     "list_peers",
     "verify_message",
     "decode_raw_transaction",
+    "decode_address",
 )
+HISTORY_TOOL = "get_address_history"
 ROOT = Path(__file__).resolve().parent.parent
 
 
 class Matrix:
-    def __init__(self, url: str, network: str) -> None:
+    def __init__(self, url: str, network: str, history: bool = False) -> None:
         self.url = url
         self.network = network
+        self.history = history
         self.results: dict[str, tuple[str, str]] = {}
         self._id = 0
         env = {k: v for k, v in os.environ.items() if not k.startswith("PACTUS_")}
@@ -77,6 +84,8 @@ class Matrix:
                 "PACTUS_READ_CALLS_PER_MINUTE": "0",
             }
         )
+        if history:
+            env["PACTUS_ENABLE_ADDRESS_HISTORY"] = "1"
         self.proc = subprocess.Popen(
             [sys.executable, "-m", "pactus_chain_mcp.readonly"],
             cwd=ROOT,
@@ -180,6 +189,13 @@ class Matrix:
             return f"is_valid {payload.get('is_valid')}"
         if name == "decode_raw_transaction":
             return f"tx {str(payload.get('id'))[:16]}… payload_type {payload.get('payload_type')}"
+        if name == "decode_address":
+            return (
+                f"{payload.get('type')} {payload.get('kind')} on {payload.get('address_network')}"
+            )
+        if name == HISTORY_TOOL:
+            shown, total = len(payload.get("txs", [])), payload.get("total")
+            return f"{shown} of {total} txs via {payload.get('source')}"
         return json.dumps(payload)[:80]
 
     def _chain_digest(self, payload: dict[str, Any]) -> str:
@@ -250,12 +266,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--network", required=True, choices=sorted(DEFAULT_URLS))
     parser.add_argument("--url", default=None)
+    parser.add_argument(
+        "--with-history", action="store_true", help="also call the opt-in get_address_history"
+    )
     parser.add_argument("--scan", type=int, default=50, help="blocks to walk back for a tx")
     args = parser.parse_args()
     url = args.url or DEFAULT_URLS[args.network]
 
-    print(f"read matrix: {args.network} at {url} (readonly entry, 18 tools)")
-    m = Matrix(url, args.network)
+    tool_count = len(READONLY_TOOLS) + int(args.with_history)
+    print(f"read matrix: {args.network} at {url} (readonly entry, {tool_count} tools)")
+    m = Matrix(url, args.network, args.with_history)
     try:
         print(f"startup: {m.wait_for_startup()}")
         m.handshake()
@@ -432,13 +452,31 @@ def main() -> int:
             note_raw,
         )
 
+        sample = next((c for c in candidates if isinstance(c, str)), "")
+        if sample:
+            m.record("decode_address", m.call("decode_address", {"address": sample}))
+        else:
+            m.results["decode_address"] = ("refused", "no address candidate derived")
+            print("  decode_address: refused — no address candidate derived")
+        if args.with_history and sample:
+            hist = m.call(HISTORY_TOOL, {"address": sample, "limit": 5})
+            good = (
+                not hist["isError"]
+                and "pactusscan.com"
+                in str(hist["payload"].get("source", ""))
+                + str(hist["payload"].get("source_url", ""))
+                and isinstance(hist["payload"].get("txs"), list)
+            )
+            m.record(HISTORY_TOOL, hist, "" if good else "UNEXPECTED answer shape — inspect")
+        expected = [*READONLY_TOOLS, *([HISTORY_TOOL] if args.with_history else [])]
+
         ok = sum(1 for status, _ in m.results.values() if status == "ok")
         refused = sum(1 for status, _ in m.results.values() if status == "refused")
         other = [name for name, (status, _) in m.results.items() if status not in ("ok", "refused")]
-        missing = [name for name in READONLY_TOOLS if name not in m.results]
+        missing = [name for name in expected if name not in m.results]
         print()
         print(
-            f"matrix: {len(m.results)}/18 tools answered — {ok} ok, {refused} refused "
+            f"matrix: {len(m.results)}/{len(expected)} tools answered — {ok} ok, {refused} refused "
             "(expected refusals are noted above)"
         )
         if missing:

@@ -451,6 +451,38 @@ VERIFY_MESSAGE = Schema(
     (Field("is_valid", default=False),),  # false is omitempty on the wire
 )
 
+# Local decode, no node call: every field is built by the server from an
+# input that passed the bech32m check.
+DECODE_ADDRESS = Schema(
+    "decode_address",
+    (
+        Field("address"),
+        Field("valid"),
+        Field("address_network"),
+        Field("hrp"),
+        Field("kind"),
+        Field("type"),
+        Field("type_number"),
+        Field("hash_hex"),
+        Field("matches_configured_network"),
+    ),
+)
+
+# Third-party read (PactusScan): the producer wraps memos and checks
+# identifiers before shaping, so the fields stay plain.
+HISTORY = Schema(
+    "get_address_history",
+    (
+        Field("source"),
+        Field("source_url"),
+        Field("address"),
+        Field("page"),
+        Field("pages"),
+        Field("total"),
+        Field("txs", default=[], drop_first=True),
+    ),
+)
+
 # group Build + broadcast — decoded is canon_tx'd BEFORE assembly (memo wrapped,
 # amounts paired) so it stays plain; raw is hex-bounded to 16 KiB so the 64 KiB
 # cap never shrinks the hex.

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pactus-chain-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server for Pactus blockchain data: read the chain, build unsigned transactions, and broadcast with environment gates. The server never signs."
 readme = "README.md"
 requires-python = ">=3.11"

@@ -40,10 +40,18 @@ from pactus_chain_mcp.broadcast_state import (
 from pactus_chain_mcp.cache import M_BLOCK, M_CHAIN_INFO, Cache, Store
 from pactus_chain_mcp.config import (
     CHAIN_TYPE,
+    HRP,
     Config,
     broadcast_public_host_refusal,
     provenance_label,
     startup_note,
+)
+from pactus_chain_mcp.history import (
+    API_BASE,
+    HistoryClient,
+    HistoryClientLike,
+    history_available,
+    shape_history,
 )
 from pactus_chain_mcp.payload import (
     CorruptTransaction,
@@ -64,6 +72,7 @@ from pactus_chain_mcp.schemas import (
     CHAIN_INFO,
     CHECK_TRANSACTION,
     COMMITTEE,
+    DECODE_ADDRESS,
     DEFAULT_POOL_LIMIT,
     DEFAULT_TX_LIMIT,
     FEE,
@@ -80,6 +89,7 @@ from pactus_chain_mcp.schemas import (
 )
 from pactus_chain_mcp.shaping import wrap_untrusted
 from pactus_chain_mcp.validation import (
+    describe_address,
     validate_account_address,
     validate_address,
     validate_batch_recipients,
@@ -90,6 +100,8 @@ from pactus_chain_mcp.validation import (
     validate_fee_amount,
     validate_hash,
     validate_height,
+    validate_history_limit,
+    validate_history_page,
     validate_memo,
     validate_payload_type,
     validate_pool_limit,
@@ -238,6 +250,8 @@ class AppContext:
     config: Config
     client: RpcClientLike
     store: Store
+    # Set only when the opt-in PactusScan history is on for this network.
+    history: HistoryClientLike | None = None
 
     def answer(
         self, raw: dict[str, Any], schema: Schema, caps: dict[str, int] | None = None
@@ -328,6 +342,7 @@ def build_server(
     read_clock: Callable[[], float] = time.monotonic,
     *,
     include_tx_family: bool = True,
+    history_factory: Callable[[Config], HistoryClientLike] | None = None,
 ) -> MCPServer:
     if client_factory is not None and not callable(client_factory):
         # The send-family flag is keyword-only on purpose: a positional True
@@ -339,6 +354,9 @@ def build_server(
 
     if client_factory is None:
         client_factory = _default_factory
+    if history_factory is None:
+        history_factory = HistoryClient
+    with_history = history_available(config)
     state: dict[str, AppContext | None] = {"app": None}
     # -interval (not 0.0): monotonic() starts near 0 on a freshly booted host,
     # and 0.0 would refuse the very first broadcast.
@@ -354,8 +372,16 @@ def build_server(
     async def lifespan(server: MCPServer) -> AsyncIterator[AppContext]:
         client = client_factory(config)
         await client.start()
+        history: HistoryClientLike | None = None
+        if with_history:
+            history = history_factory(config)
+            try:
+                await history.start()
+            except BaseException:
+                await client.close()
+                raise
         store = Store(Cache(config.cache_max_bytes))
-        app = AppContext(config=config, client=client, store=store)
+        app = AppContext(config=config, client=client, store=store, history=history)
         state["app"] = app
         log.info(
             "serving at %s (%s) — %s",
@@ -363,10 +389,26 @@ def build_server(
             config.network,
             startup_note(config.jsonrpc_url),
         )
+        if with_history:
+            log.info(
+                "address history on: get_address_history sends the addresses it is"
+                " asked about to %s (third party)",
+                API_BASE[config.network],
+            )
+        elif config.address_history_enabled:
+            log.warning(
+                "address history is switched on, but localnet has no explorer:"
+                " get_address_history is not available"
+            )
         try:
             yield app
         finally:
             state["app"] = None
+            if history is not None:
+                try:
+                    await history.close()
+                except Exception:
+                    log.exception("address history client close failed")
             await client.close()
 
     server = MCPServer(
@@ -758,6 +800,51 @@ def build_server(
         app = _read_app()
         raw_tx = validate_raw_hex(raw_transaction)
         return app.answer(await _decode_tx(app, raw_tx), TRANSACTION)
+
+    @server.tool()
+    async def decode_address(address: str) -> dict[str, object]:
+        """Decode a Pactus address locally (no node call, any network):
+        address_network from the prefix (pc1 mainnet, tpc1 testnet or
+        localnet), kind (account or validator), key type (bls, ed25519,
+        secp256k1, validator, or the 42-zero treasury), the 20-byte hash as
+        hex, and whether it matches the configured network. A bad checksum,
+        prefix, length or type comes back as an error that names the fault.
+        """
+        app = _read_app()
+        out = describe_address(address)
+        hrp = out.get("hrp")
+        out["matches_configured_network"] = hrp is None or hrp == HRP[app.config.network]
+        return app.answer(out, DECODE_ADDRESS)
+
+    if with_history:
+
+        @server.tool()
+        async def get_address_history(
+            address: str, page: int = 1, limit: int = 25
+        ) -> dict[str, object]:
+            """Transactions of one address, newest first, from PactusScan: a
+            third-party explorer, NOT your node. The address is sent to
+            pactusscan.com. Every answer carries source and source_url; say
+            the data comes from PactusScan, and cross-check a transaction that
+            matters with get_transaction on your node.
+
+            page (from 1) and limit (1-100, default 25) walk the history;
+            pages and total give its size. Per tx: id, block_height,
+            block_time (+ ISO), payload_type + payload_name, direction (in/out
+            for this address), amount and fee as _nanopac/_pac pairs, sender
+            ("treasury" for the 42-zero address), receiver, recipient_count
+            (batch), memo untrusted-wrapped.
+            """
+            app = _read_app()
+            addr = validate_address(address, app.config.network).lower()
+            page_n = validate_history_page(page)
+            limit_n = validate_history_limit(limit)
+            if app.history is None:
+                raise ToolError("Server is not ready.")
+            raw = await app.history.fetch(addr, page_n, limit_n)
+            return shape_history(
+                raw, network=app.config.network, address=addr, page=page_n, limit=limit_n
+            )
 
     # The read-only entry point stops here: the five unsigned builders and
     # the env-gated broadcaster are registered only on the full entry, so a

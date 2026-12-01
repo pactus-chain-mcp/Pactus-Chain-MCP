@@ -5,6 +5,7 @@ Shaping integration (get_chain_info + get_node_info)."""
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 from pathlib import Path
 from typing import Any, cast
@@ -398,6 +399,65 @@ def test_matching_network_preflights_and_tool_serves() -> None:
             assert isinstance(result, CallToolResult)
             assert not result.is_error
             assert "42" in tool_text(result)
+
+    asyncio.run(run())
+    assert fake.closed
+
+
+class FakeHistory:
+    def __init__(
+        self, start_error: Exception | None = None, close_error: Exception | None = None
+    ) -> None:
+        self.start_error = start_error
+        self.close_error = close_error
+
+    async def start(self) -> None:
+        if self.start_error is not None:
+            raise self.start_error
+
+    async def close(self) -> None:
+        if self.close_error is not None:
+            raise self.close_error
+
+    async def fetch(self, address: str, page: int, limit: int) -> dict[str, Any]:
+        return {}
+
+
+def _history_config() -> Config:
+    return Config(URL, "mainnet", None, None, 15.0, 1024, address_history_enabled=True)
+
+
+def test_history_start_failure_closes_the_rpc_client() -> None:
+    fake = FakeClient(chain_info={"chain_type": 2, "last_block_height": 10})
+    history = FakeHistory(start_error=RuntimeError("boom"))
+
+    async def run() -> None:
+        server = build_server(
+            _history_config(), client_factory=lambda c: fake, history_factory=lambda c: history
+        )
+        lifespan = server.settings.lifespan
+        assert lifespan is not None
+        with pytest.raises(RuntimeError, match="boom"):
+            async with lifespan(server):
+                pass
+
+    asyncio.run(run())
+    assert fake.closed
+
+
+def test_history_close_failure_still_closes_the_rpc_client() -> None:
+    fake = FakeClient(chain_info={"chain_type": 2, "last_block_height": 10})
+    history = FakeHistory(close_error=RuntimeError("boom"))
+
+    async def run() -> None:
+        server = build_server(
+            _history_config(), client_factory=lambda c: fake, history_factory=lambda c: history
+        )
+        lifespan = server.settings.lifespan
+        assert lifespan is not None
+        with contextlib.suppress(RuntimeError):
+            async with lifespan(server):
+                pass
 
     asyncio.run(run())
     assert fake.closed
@@ -1216,6 +1276,7 @@ TOOL_REGISTRY_ORDER = (
     "list_peers",
     "verify_message",
     "decode_raw_transaction",
+    "decode_address",
     "build_transfer",
     "build_bond",
     "build_unbond",
@@ -1225,7 +1286,7 @@ TOOL_REGISTRY_ORDER = (
 )
 
 
-def test_registry_is_exactly_the_24_tools_in_order() -> None:
+def test_registry_is_exactly_the_25_tools_in_order() -> None:
     server = build_server(make_config("localnet"), client_factory=lambda c: FakeClient())
 
     async def run() -> list[str]:
@@ -1266,13 +1327,13 @@ def test_decode_raw_transaction_corrupt_tx_fails_closed_without_echo() -> None:
 # --- read-only entry point -------------------------------------------------
 
 
-# The read-only entry registry: the 18 reading tools, in the same relative
+# The read-only entry registry: the 19 reading tools, in the same relative
 # order as the full entry. The five unsigned builders and the broadcaster
 # are absent (only the full entry registers them).
-READONLY_TOOL_ORDER = TOOL_REGISTRY_ORDER[:18]
+READONLY_TOOL_ORDER = TOOL_REGISTRY_ORDER[:19]
 
 
-def test_readonly_entry_registers_exactly_the_18_read_tools_in_order() -> None:
+def test_readonly_entry_registers_exactly_the_19_read_tools_in_order() -> None:
     server = build_server(
         make_config("localnet"), client_factory=lambda c: FakeClient(), include_tx_family=False
     )
@@ -1297,7 +1358,7 @@ def test_readonly_entry_refuses_broadcast_as_unknown_tool() -> None:
     asyncio.run(run())
 
 
-def test_readonly_entry_keeps_the_18_reading_tools_callable() -> None:
+def test_readonly_entry_keeps_the_19_reading_tools_callable() -> None:
     # The boundary is the tx family only: every reading tool stays served.
     server = build_server(
         make_config("localnet"),

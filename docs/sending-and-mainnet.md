@@ -1,6 +1,6 @@
 # Sending and mainnet
 
-Everything on this page is for the full entry (all 24 tools); the
+Everything on this page is for the full entry (all 25 tools); the
 read-only entry has no send surface at all. The trust note (the README;
 full form in `docs/security.md`) applies to every public endpoint used
 here.

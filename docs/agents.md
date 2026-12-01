@@ -25,7 +25,7 @@ uv sync
 `dist/` artifacts are gitignored):
 
 ```sh
-uv tool install ./dist/pactus_chain_mcp-0.1.0-py3-none-any.whl
+uv tool install ./dist/pactus_chain_mcp-0.1.1-py3-none-any.whl
 pactus-chain-mcp-readonly
 ```
 

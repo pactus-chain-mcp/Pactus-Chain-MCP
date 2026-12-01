@@ -1,0 +1,47 @@
+{
+  "name": "46-pactusscan-history-testnet",
+  "url": "https://api-testnet.pactusscan.com",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/account/tpc1pyqvk3e8af6hdvdswnt36j38kkad39tt424d9ks/txs",
+    "params": {
+      "page": 1,
+      "limit": 2
+    }
+  },
+  "response": {
+    "http_status": 200,
+    "body": {
+      "pages": 294,
+      "per_page": 2,
+      "total": 587,
+      "txs": [
+        {
+          "hash": "5ddc106cdbdbef125b5349cf9fc2e31710118c0d0330a95380c1b71976f3feb5",
+          "block_height": 6150436,
+          "block_time": 1796039890,
+          "payload_type": 3,
+          "direction": 2,
+          "amount": 0,
+          "fee": 0,
+          "sender": "tpc1pyqvk3e8af6hdvdswnt36j38kkad39tt424d9ks",
+          "receiver": "",
+          "memo": ""
+        },
+        {
+          "hash": "2a3d4aa136efaff79f60a3e8a824d3f12771a008942ec6c260eac0a9e0359b58",
+          "block_height": 6150079,
+          "block_time": 1796036270,
+          "payload_type": 3,
+          "direction": 2,
+          "amount": 0,
+          "fee": 0,
+          "sender": "tpc1pyqvk3e8af6hdvdswnt36j38kkad39tt424d9ks",
+          "receiver": "",
+          "memo": ""
+        }
+      ]
+    }
+  },
+  "note": "PactusScan explorer API (third party, recorded 2026-11-30). Testnet explorer API, same answer shape as mainnet."
+}

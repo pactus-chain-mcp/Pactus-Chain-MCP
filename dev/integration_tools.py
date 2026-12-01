@@ -1,4 +1,4 @@
-"""Integration pass: every one of the 24 tools, live.
+"""Integration pass: every one of the 25 tools, live.
 
 Spawns the MCP server against a running node and calls each tool with
 live-fitting arguments, asserting the shaping contract on every answer:
@@ -46,6 +46,7 @@ TOOL_REGISTRY_ORDER = (
     "list_peers",
     "verify_message",
     "decode_raw_transaction",
+    "decode_address",
     "build_transfer",
     "build_bond",
     "build_unbond",
@@ -155,7 +156,7 @@ def main() -> int:
 
     session = Session(args.url, args.network)
     try:
-        # 0. the registry: exactly the 24 tools, table order
+        # 0. the registry: exactly the 25 tools, table order
         session._send({"method": "tools/list"})
         tools = session._wait()["result"]["tools"]
         names = [t["name"] for t in tools]
@@ -340,6 +341,15 @@ def main() -> int:
 
         ok(session, "decode_raw_transaction", {"raw_transaction": PROBE_TX_HEX}, check_decode)
 
+        # 18b. decode_address (a localnet account: purely local, no node call)
+        def check_decode_address(p: dict[str, Any]) -> None:
+            assert p["address"] == sender
+            assert p["valid"] is True
+            assert p["address_network"] == "testnet or localnet"
+            assert p["matches_configured_network"] is True
+
+        ok(session, "decode_address", {"address": sender}, check_decode_address)
+
         # 19. build_transfer — unsigned: the node's own decode matches the params
         p = session.call(
             "build_transfer",
@@ -425,7 +435,7 @@ def main() -> int:
         assert "not found" in err.lower(), err
         print("OK: get_validator absent validator -> node NotFound surfaced")
 
-        print("INTEGRATION: all 24 tools pass against the live node")
+        print("INTEGRATION: all 25 tools pass against the live node")
         return 0
     finally:
         session.close()
