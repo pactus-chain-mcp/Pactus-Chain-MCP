@@ -122,16 +122,18 @@ for more clients and a built wheel.
 - A committed or pending transaction; whether a signed one is valid
 - Node health: peers, sync, configuration
 - What an address is: its network, account or validator, key type
-- Opt-in: the past transactions of an address, from the
-  [PactusScan](https://pactusscan.com) explorer (set
-  `PACTUS_ENABLE_ADDRESS_HISTORY=1`; the address is sent to PactusScan)
+- The past transactions of an address, from the
+  [PactusScan](https://pactusscan.com) explorer (on by default; the
+  address is sent to PactusScan; `PACTUS_ENABLE_ADDRESS_HISTORY=0` turns
+  it off)
 
 ## Safety
 
-- Reads only by default. The recommended entry registers the 19 reading
+- Reads only by default. The recommended entry registers only reading
   tools and no send tools, so a model on it cannot name a send tool.
-- Address history is off by default. When you switch it on, it is the one
-  tool that asks a third party (PactusScan), and every answer says so.
+- Address history is on by default. It is the one tool that asks a third
+  party (PactusScan), and every answer says so. To keep every query on
+  your node, set `PACTUS_ENABLE_ADDRESS_HISTORY=0`.
 - The server never signs, holds no key and touches no wallet.
 - Sending is off unless you turn it on: two environment gates, and
   mainnet needs a spending cap on top.
@@ -144,7 +146,7 @@ for more clients and a built wheel.
 
 - [Known limits and the full trust notes](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/security.md)
 - [Windows quick start and platform coverage](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/windows.md)
-- [The 25 tools (plus 1 opt-in) and all settings](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/tools.md)
+- [The 25 tools (plus address history) and all settings](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/tools.md)
 - [Sending: the flow, the guards, the audit, the test-it-yourself checklist](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/sending-and-mainnet.md)
 - [Your own node](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/own-node.md)
 - [Development: make commands, hooks, layout](https://github.com/pactus-chain-mcp/Pactus-Chain-MCP/blob/main/docs/develop.md)

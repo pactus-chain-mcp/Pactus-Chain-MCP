@@ -39,8 +39,10 @@ def _manifest(version: str) -> dict[str, Any]:
         "display_name": "Pactus Chain",
         "version": version,
         "description": (
-            "Read-only Pactus chain data over stdio: the 19 reading tools "
-            "(blocks, accounts, validators, transactions, node health). "
+            "Read-only Pactus chain data over stdio: the reading tools "
+            "(blocks, accounts, validators, transactions, node health, and "
+            "address history from the PactusScan explorer, which receives "
+            "the addresses you ask about). "
             "Endpoint and network are set at install (default: the public "
             "community mainnet RPC, reads only; testnet is the practice "
             "option), and the server tells the AI the network at the start "

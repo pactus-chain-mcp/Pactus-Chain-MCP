@@ -250,7 +250,7 @@ class AppContext:
     config: Config
     client: RpcClientLike
     store: Store
-    # Set only when the opt-in PactusScan history is on for this network.
+    # Set only when the PactusScan history is on for this network.
     history: HistoryClientLike | None = None
 
     def answer(
@@ -396,10 +396,7 @@ def build_server(
                 API_BASE[config.network],
             )
         elif config.address_history_enabled:
-            log.warning(
-                "address history is switched on, but localnet has no explorer:"
-                " get_address_history is not available"
-            )
+            log.info("localnet has no explorer: get_address_history is not available")
         try:
             yield app
         finally:

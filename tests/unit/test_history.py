@@ -91,13 +91,15 @@ def test_hosts_are_fixed_https_pactusscan_only() -> None:
         assert base.endswith(".pactusscan.com")
 
 
-def test_config_flag_off_unless_exactly_one() -> None:
-    assert load_config({}).address_history_enabled is False
+def test_config_flag_on_by_default_and_exactly_zero_turns_it_off() -> None:
+    assert load_config({}).address_history_enabled is True
     on = load_config({"PACTUS_ENABLE_ADDRESS_HISTORY": "1"})
     assert on.address_history_enabled is True
+    off = load_config({"PACTUS_ENABLE_ADDRESS_HISTORY": "0"})
+    assert off.address_history_enabled is False
 
 
-@pytest.mark.parametrize("bad", ["", "0", "true", "yes", " 1", "1\n", "01"])
+@pytest.mark.parametrize("bad", ["", "false", "off", "true", "yes", " 1", "0 ", "1\n", "01", "00"])
 def test_config_flag_refuses_anything_else(bad: str) -> None:
     with pytest.raises(ConfigError, match="PACTUS_ENABLE_ADDRESS_HISTORY"):
         load_config({"PACTUS_ENABLE_ADDRESS_HISTORY": bad})
@@ -459,17 +461,26 @@ def _call(server: Any, args: dict[str, Any]) -> dict[str, Any]:
 
 
 @pytest.mark.parametrize("tx_family", [True, False])
-def test_tool_absent_by_default_on_both_entries(tx_family: bool) -> None:
+def test_tool_absent_when_switched_off_on_both_entries(tx_family: bool) -> None:
     server = _server(config(enabled=False), FakeHistory({}), tx_family=tx_family)
     assert "get_address_history" not in _tools(server)
 
 
 @pytest.mark.parametrize("tx_family", [True, False])
-def test_tool_present_when_switched_on(tx_family: bool) -> None:
+def test_tool_present_by_default(tx_family: bool) -> None:
     names = _tools(_server(config(), FakeHistory({}), tx_family=tx_family))
     assert "get_address_history" in names
     # it sits right after the local decoder, before any send tool
     assert names.index("get_address_history") == names.index("decode_address") + 1
+
+
+@pytest.mark.parametrize(("flag", "present"), [(None, True), ("1", True), ("0", False)])
+def test_zero_env_mainnet_has_the_tool_and_zero_removes_it(flag: str | None, present: bool) -> None:
+    env = {"PACTUS_JSONRPC_URL": URL, "PACTUS_NETWORK": "mainnet"}
+    if flag is not None:
+        env["PACTUS_ENABLE_ADDRESS_HISTORY"] = flag
+    names = _tools(_server(load_config(env), FakeHistory({})))
+    assert ("get_address_history" in names) is present
 
 
 def test_tool_absent_on_localnet_and_the_log_says_why(caplog: pytest.LogCaptureFixture) -> None:
@@ -481,7 +492,7 @@ def test_tool_absent_on_localnet_and_the_log_says_why(caplog: pytest.LogCaptureF
         async with server.settings.lifespan(server):
             pass
 
-    with caplog.at_level("WARNING"):
+    with caplog.at_level("INFO"):
         asyncio.run(run())
     assert "localnet has no explorer" in caplog.text
     assert history.started is False

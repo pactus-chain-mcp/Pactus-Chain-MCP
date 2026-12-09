@@ -14,8 +14,9 @@ Usage:
     python dev/read_matrix.py --network mainnet --url https://host/jsonrpc
     python dev/read_matrix.py --network mainnet --with-history
 
---with-history also enables the opt-in third-party address-history tool and
-calls it once (it reads the PactusScan API, not the node).
+--with-history keeps the third-party address-history tool (on by default)
+and calls it once (it reads the PactusScan API, not the node); without it
+the matrix switches the tool off with PACTUS_ENABLE_ADDRESS_HISTORY=0.
 """
 
 from __future__ import annotations
@@ -84,8 +85,7 @@ class Matrix:
                 "PACTUS_READ_CALLS_PER_MINUTE": "0",
             }
         )
-        if history:
-            env["PACTUS_ENABLE_ADDRESS_HISTORY"] = "1"
+        env["PACTUS_ENABLE_ADDRESS_HISTORY"] = "1" if history else "0"
         self.proc = subprocess.Popen(
             [sys.executable, "-m", "pactus_chain_mcp.readonly"],
             cwd=ROOT,
@@ -266,9 +266,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--network", required=True, choices=sorted(DEFAULT_URLS))
     parser.add_argument("--url", default=None)
-    parser.add_argument(
-        "--with-history", action="store_true", help="also call the opt-in get_address_history"
-    )
+    parser.add_argument("--with-history", action="store_true", help="also call get_address_history")
     parser.add_argument("--scan", type=int, default=50, help="blocks to walk back for a tx")
     args = parser.parse_args()
     url = args.url or DEFAULT_URLS[args.network]

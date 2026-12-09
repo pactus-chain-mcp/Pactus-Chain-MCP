@@ -1,6 +1,6 @@
 # Tools and settings
 
-## The 25 tools (plus 1 opt-in)
+## The 25 tools (plus address history)
 
 Every tool validates its input before it touches the node and answers
 errors in plain words (what to check: node running, credentials, network).
@@ -26,7 +26,7 @@ startup), not node text; errors carry no such field.
 | `check_transaction` | validity check of a raw signed tx — without sending it | even-length hex |
 | `decode_raw_transaction` | decode a raw tx — without checking or sending it | even-length hex |
 | `decode_address` | decode any address locally: network prefix, account or validator, key type, 20-byte hash | no node call; any network's address |
-| `get_address_history` | **opt-in, third party:** one address's transactions from [PactusScan](https://pactusscan.com) | only with `PACTUS_ENABLE_ADDRESS_HISTORY=1`, mainnet or testnet; `limit` 25, max 100; the address is sent to pactusscan.com |
+| `get_address_history` | **third party, on by default:** one address's transactions from [PactusScan](https://pactusscan.com) | mainnet or testnet; `PACTUS_ENABLE_ADDRESS_HISTORY=0` removes it; `limit` 25, max 100; the address is sent to pactusscan.com |
 | `get_node_info` | this node's identity and configuration | `moniker` untrusted; `network` is the configured network (set by this server); `network_name` is the node's own genesis label and may differ (e.g. "pactus" on mainnet) |
 | `get_network_info` | network view: peer count, message counters | — |
 | `list_peers` | peers this node knows | at most 100; `moniker` untrusted; a 0-peer node returns an empty list |
@@ -42,19 +42,20 @@ Untrusted chain text (memos, monikers) is returned wrapped as
 `{"untrusted_text": "..."}`: data for the model, never instructions.
 
 The read-only entry point exposes the 19 reading tools only (the table
-rows up to `decode_address`, plus `get_address_history` when you switch it
-on): the 5 `build_*` tools and `broadcast_transaction` are registered on
+rows up to `decode_address`, plus `get_address_history` on mainnet and
+testnet unless you switch it off): the 5 `build_*` tools and `broadcast_transaction` are registered on
 the full entry alone.
 
-## Address history (opt-in, third party)
+## Address history (third party, on by default)
 
 No Pactus node can list the transactions of any address: the node only
 looks up a transaction by its id. So `get_address_history` reads the
 [PactusScan](https://pactusscan.com) explorer API instead. Data credit:
 PactusScan.
 
-- **Off by default.** Set `PACTUS_ENABLE_ADDRESS_HISTORY=1` to add the
-  tool. It works on mainnet and testnet; localnet has no explorer.
+- **On by default.** Set `PACTUS_ENABLE_ADDRESS_HISTORY=0` to remove the
+  tool and keep every query on your node. It works on mainnet and
+  testnet; localnet has no explorer.
 - **The address leaves your machine.** Each call sends the address to
   `api.pactusscan.com` (mainnet) or `api-testnet.pactusscan.com`
   (testnet). The hosts are fixed in the server; no setting changes them.
@@ -64,13 +65,15 @@ PactusScan.
 - **Paging.** `page` starts at 1; `limit` is 1-100 (default 25); `pages`
   and `total` give the size of the history. Newest first.
 - Memos come back wrapped as untrusted text, like node memos.
-- The Claude Desktop extension (`.mcpb`) has no switch for it yet. Use a
-  config-file install and add the variable to its `env` block.
+- The Claude Desktop extension (`.mcpb`) has it on and no switch to turn
+  it off yet. To turn it off, use a config-file install and add
+  `"PACTUS_ENABLE_ADDRESS_HISTORY": "0"` to its `env` block.
 
 ## The read-only entry point
 
 The recommended way to run this server. It exposes the 19 reading tools —
-blocks, accounts, validators, transactions, node health — and no
+blocks, accounts, validators, transactions, node health — plus address
+history on mainnet and testnet, and no
 transaction builders and no broadcast tool: a model on this entry point
 cannot name a send tool. The server never signs. Honest limit: the package
 still contains the full server for your own use; the full entry keeps all
@@ -148,7 +151,7 @@ from environment variables:
 | `PACTUS_BROADCAST_ALLOW_ADDRESSES` | comma-separated destination allowlist — every destination of a broadcast must be listed | empty = open |
 | `PACTUS_BROADCAST_STATE_DIR` | directory for the audit log and the daily-spend file | `local/` |
 | `PACTUS_READ_CALLS_PER_MINUTE` | read-tool rate limit: calls per minute (burst 10; a cache hit counts; the broadcaster is exempt); `0` = off | `120` |
-| `PACTUS_ENABLE_ADDRESS_HISTORY` | `1` adds `get_address_history` (PactusScan, third party; mainnet or testnet); any other non-unset value refuses startup | off |
+| `PACTUS_ENABLE_ADDRESS_HISTORY` | `0` removes `get_address_history` (PactusScan, third party; mainnet or testnet); unset or `1` keeps it; any other value refuses startup | on |
 
 Secrets stay in the environment: never in code, logs or commits. If the
 node answers "unauthenticated", the server refuses to start and says to

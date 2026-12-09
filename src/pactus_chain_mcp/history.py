@@ -1,8 +1,9 @@
-"""Address transaction history from the PactusScan explorer API (opt-in).
+"""Address transaction history from the PactusScan explorer API.
 
 No Pactus node RPC lists the transactions of an arbitrary address, so this
-one tool reads a third-party explorer. It is off unless
-PACTUS_ENABLE_ADDRESS_HISTORY=1, and every answer names its source.
+one tool reads a third-party explorer. It is on by default (mainnet and
+testnet), PACTUS_ENABLE_ADDRESS_HISTORY=0 turns it off, and every answer
+names its source.
 
 The explorer is treated like an untrusted node: the host is fixed in code
 per network (no URL setting), the body is read in a capped stream, every
@@ -74,7 +75,7 @@ class HistoryClientLike(Protocol):
 
 
 def history_available(config: Config) -> bool:
-    """The tool is registered only when switched on AND the network has an
+    """The tool is registered only when not switched off AND the network has an
     explorer (localnet has none)."""
     return config.address_history_enabled and config.network in API_BASE
 

@@ -35,9 +35,9 @@ PACTUS_JSONRPC_URL=http://127.0.0.1:8545 PACTUS_NETWORK=localnet
    `uv run python -m pactus_chain_mcp`. Expect **25 tools**: the 19 read
    tools, then the 5 builders and the env-gated broadcaster. Tool
    descriptions name the untrusted-text fields where chain text can appear
-   (memo, moniker). With `PACTUS_ENABLE_ADDRESS_HISTORY=1` on mainnet or
-   testnet, one more read tool appears: `get_address_history` (third-party
-   PactusScan data; never on localnet).
+   (memo, moniker). On mainnet or testnet one more read tool appears by
+   default: `get_address_history` (third-party PactusScan data; never on
+   localnet; `PACTUS_ENABLE_ADDRESS_HISTORY=0` removes it).
 2. **Call 3 tools.**
    - `get_chain_info` → `last_block_height` int > 0; power as a `_nanopac`
      string + `_pac` number.

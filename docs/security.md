@@ -18,7 +18,7 @@ public mainnet node — the server refuses to start.
 ## Security
 
 - **The read-only entry point exposes no send tool.** It registers the 19
-  reading tools only: the unsigned-tx builders and `broadcast_transaction`
+  reading tools (plus address history, see below) only: the unsigned-tx builders and `broadcast_transaction`
   are not in its tool list, so a steered model cannot name them. The
   package still contains the full server for your own use — the full entry
   keeps all 25 tools and its env gates.
@@ -57,9 +57,9 @@ public mainnet node — the server refuses to start.
   invalid input / already submitted / unknown). The full original goes to
   the server log, where you read it — a compromised node cannot
   steer the AI through the error channel.
-- **Address history is off, and it is a third party.**
-  `get_address_history` exists only when you set
-  `PACTUS_ENABLE_ADDRESS_HISTORY=1`. It is the one tool that talks to a
+- **Address history is on by default, and it is a third party.**
+  `get_address_history` is registered on mainnet and testnet unless you
+  set `PACTUS_ENABLE_ADDRESS_HISTORY=0`. It is the one tool that talks to a
   host other than your node: the PactusScan explorer API. Each call sends
   the address to that host. The host is fixed in code per network (no
   setting can point it elsewhere), redirects are not followed, the answer
@@ -105,7 +105,7 @@ resolves it from the index within the declared ranges (a documented
   "not found" with a note that the node is pruned: a pruned node gives the
   same answer for a transaction that never existed, so the server cannot
   tell the two apart.
-- **Address history is third-party data.** `get_address_history` (off by
+- **Address history is third-party data.** `get_address_history` (on by
   default) shows what PactusScan reports, not what your node knows. It
   needs PactusScan to be up, and it has no localnet support.
 - **You run the server; this repo ships no hosted one.** It talks to any
