@@ -51,6 +51,28 @@ endpoint to `https://testnet1.pactus.org/jsonrpc` and the network to
 `testnet` — the two fields on the extension's settings page — and
 cross-check on phoenix.pactusscan.com.
 
+## Install from PyPI (Linux, macOS, Windows)
+
+No clone needed. Install `uv` once (astral.sh/uv), then add this server
+block to your client's config file (paths below). `uvx` downloads the
+package from [PyPI](https://pypi.org/project/pactus-chain-mcp/) the first
+time it runs:
+
+```json
+{
+  "mcpServers": {
+    "pactus-chain": {
+      "command": "uvx",
+      "args": ["--from", "pactus-chain-mcp==0.1.1", "pactus-chain-mcp-readonly"]
+    }
+  }
+}
+```
+
+If the client cannot find `uvx`, put its full path in `command`
+(`where uvx` on Windows, `which uvx` on macOS / Linux). The version is
+pinned on purpose: change the number to upgrade.
+
 ## Config file install (Linux, macOS, Windows)
 
 Install `uv` first (astral.sh/uv), then, in the repo:
